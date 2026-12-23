@@ -1,0 +1,36 @@
+# Return on investment: {{ p.pilot.name }}
+
+| Assumption | Value | Agreed with |
+|---|---|---|
+| Users | {{ p.business.users }} | {{ p.pilot.owner or "business owner" }} |
+| Adoption | {{ "%.0f"|format(p.business.adoption_rate * 100) }}% | |
+| Tasks per user per month | {{ p.business.tasks_per_user_per_month }} | |
+| Minutes saved per task | {{ p.business.minutes_saved_per_task }} | Measured in the pilot, not assumed, before sign-off |
+| Loaded cost per hour | {{ p.business.loaded_hourly_cost|money }} | Finance |
+| Build cost (one-off) | {{ econ.build|money }} | |
+
+| Result | Monthly |
+|---|---|
+| Hours saved | {{ "%.1f"|format(econ.hours) }} |
+| Value of time saved | {{ econ.value|money }} |
+| Running cost | {{ econ.run_monthly|money }} |
+| **Net benefit** | **{{ econ.net|money }}** |
+
+{% if econ.payback_months %}
+Payback on the build cost: **{{ "%.1f"|format(econ.payback_months) }} months**. First-year net after build cost: {{ econ.annual_net|money }}.
+{% elif econ.net <= 0 %}
+At these assumptions the service costs more than the time it saves. Revisit volume, minutes saved or the model choice before scaling.
+{% else %}
+No build cost entered, so no payback period. First-year net: {{ econ.annual_net|money }}.
+{% endif %}
+
+## Scenarios
+
+| Volume | Value | Run cost | Net |
+|---|---|---|---|
+{% for s in econ.scenarios %}
+| {{ "%.1f"|format(s.factor) }}x | {{ s.value|money }} | {{ s.total|money }} | {{ s.net|money }} |
+{% endfor %}
+
+Time saved is only real if people use the saved time for other work. Track it after go-live with a short survey and
+the audit log volume, and update `business:` in pilot.yaml with the measured numbers.

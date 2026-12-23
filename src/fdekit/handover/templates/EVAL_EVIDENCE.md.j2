@@ -1,0 +1,41 @@
+# Eval evidence: {{ p.pilot.name }}
+
+{% if ev %}
+Model `{{ ev.model }}`, run {{ ev.created }}, {{ ev.metrics.n }} items from `{{ p.evals.dataset }}`.
+
+| Metric | Value |
+|---|---|
+| Score | {{ "%.3f"|format(ev.metrics.score) }} |
+| Pass rate | {{ "%.1f"|format(ev.metrics.pass_rate * 100) }}% |
+{% for t, v in ev.metrics.by_type|dictsort %}
+| {{ t }} items passed | {{ v.passed }} of {{ v.n }} |
+{% endfor %}
+| Latency p50 / p95 | {{ "%.0f"|format(ev.metrics.latency_p50_ms) }} ms / {{ "%.0f"|format(ev.metrics.latency_p95_ms) }} ms |
+
+{% set fails = ev["items"]|rejectattr("grade.pass")|list %}
+{% if fails %}
+## Known failures
+
+{% for i in fails %}
+- `{{ i.id }}` ({{ i.type }})
+{% endfor %}
+{% else %}
+All items passed.
+{% endif %}
+{% else %}
+No eval run yet.
+{% endif %}
+
+## Model comparison
+
+{% if pick %}
+| Model | Status | Score | p95 ms | Cost per 1k |
+|---|---|---|---|---|
+{% for r in pick.rows %}
+| `{{ r.label }}` | {{ r.status }} | {{ "%.3f"|format(r.score) if r.status == "ok" else "" }} | {{ "%.0f"|format(r.p95_ms) if r.status == "ok" else "" }} | {{ "%.4f"|format(r.cost_per_1k) if r.status == "ok" else "" }} |
+{% endfor %}
+
+{{ pick.reason }}
+{% else %}
+No comparison run yet (`fde pick`).
+{% endif %}

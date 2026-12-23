@@ -1,0 +1,66 @@
+# Architecture: {{ p.pilot.name }}
+
+## What it does
+
+{{ p.pilot.description or "Describe the business outcome in one paragraph." }}
+
+App type: `{{ p.pilot.app }}`. Model in production: `{{ econ.model_label }}`.
+
+## Request flow
+
+```mermaid
+flowchart LR
+  U[User or calling system] -->|HTTPS| API[fde service /{{ {"docqa": "ask", "extractor": "extract", "support": "chat", "analyst": "analyze"}[p.pilot.app] }}]
+  API --> GIN[Input guard: injection screen and PII masking]
+  GIN -->|blocked| AUD[(Audit log, hash-chained)]
+{% if p.pilot.app == "docqa" %}
+  GIN --> RET[Retriever BM25 over {{ p.data.path }}]
+  RET --> GCTX[Context screen: drop passages with planted instructions]
+  GCTX --> LLM[Model {{ econ.model_label }}]
+{% elif p.pilot.app == "support" %}
+  GIN --> AG[Agent loop, max 4 steps]
+  AG --> T1[search_kb]
+  AG --> T2[get_order read-only]
+  AG --> T3[create_ticket]
+  AG --> T4[handoff_to_human]
+  AG --> POL[Policy check in code: refunds over limit and legal go to a person]
+  AG --> LLM[Model {{ econ.model_label }}]
+{% elif p.pilot.app == "analyst" %}
+  GIN --> LLM[Model {{ econ.model_label }} writes SQL]
+  LLM --> SQLG[SQL guard: one SELECT, known tables, row limit]
+  SQLG --> DB[(Read-only SQLite copy of the CSV data)]
+{% else %}
+  GIN --> LLM[Model {{ econ.model_label }} returns JSON]
+  LLM --> VAL[Type coercion and required-field check]
+{% endif %}
+  LLM --> GOUT[Output guard: PII masking]
+  GOUT --> AUD
+  GOUT --> U
+```
+
+## Components
+
+| Component | Choice | Why |
+|---|---|---|
+| Service | Python, FastAPI, one container | Small surface, runs the same on a laptop and in {{ p.deploy.cloud|upper }} |
+| Model access | `{{ econ.model_label }}` behind one provider interface | Swap models without code changes; the eval decides |
+{% if p.pilot.app == "docqa" %}
+| Retrieval | BM25 over chunked documents ({{ p.data.chunk_size }} chars, {{ p.data.chunk_overlap }} overlap), top {{ p.retrieval.top_k }} | No embedding service to run; add embeddings only if evals show retrieval misses |
+{% endif %}
+| Guardrails | Injection screen (input{% if p.guardrails.screen_context %} and retrieved content{% endif %}), PII masking (in and out), audit log | On by default; settings in `pilot.yaml` under `guardrails` |
+| Audit | JSON lines with a SHA-256 hash chain, `{{ p.guardrails.audit_log }}` | Tamper evidence; `fde audit verify` checks it |
+| Hosting | {{ {"aws": "AWS App Runner", "gcp": "Google Cloud Run", "azure": "Azure Container Apps"}[p.deploy.cloud] }} in {{ p.deploy.region }} | Managed containers, scale to zero or near it, logs in the platform log service |
+
+## Guardrail settings
+
+| Setting | Value |
+|---|---|
+{% for k, v in p.guardrails.items() %}
+| `{{ k }}` | `{{ v }}` |
+{% endfor %}
+
+## Data handling
+
+- Source data: `{{ p.data.path if p.pilot.app in ["docqa"] else ("analyst tables" if p.pilot.app == "analyst" else "documents submitted per request") }}`. It stays in the customer's account.
+- Only masked text reaches the audit log. Model providers outside the customer's account see the masked request{% if p.pilot.app == "docqa" %} and the retrieved passages{% endif %}.
+- Secrets (model API keys) live in the cloud secret store and reach the container as environment variables.

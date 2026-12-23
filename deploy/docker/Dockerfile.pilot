@@ -1,0 +1,18 @@
+# Container for one pilot folder. Build from the pilot folder:
+#   docker build -t my-pilot .
+FROM python:3.12-slim
+
+ARG FDE_SOURCE="fde-pilot-kit[serve,anthropic] @ git+https://github.com/arvenugopal/fde-pilot-kit"
+ENV PYTHONDONTWRITEBYTECODE=1 PYTHONUNBUFFERED=1 PIP_NO_CACHE_DIR=1 FDE_AUDIT_LOG=stdout
+
+RUN apt-get update && apt-get install -y --no-install-recommends git \
+ && pip install "${FDE_SOURCE}" \
+ && apt-get purge -y git && apt-get autoremove -y && rm -rf /var/lib/apt/lists/* \
+ && useradd --uid 10001 --create-home app
+
+WORKDIR /app
+COPY --chown=app:app . /app/pilot
+USER app
+EXPOSE 8080
+HEALTHCHECK --interval=30s --timeout=3s CMD python -c "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8080/healthz')"
+CMD ["fde", "serve", "/app/pilot", "--host", "0.0.0.0", "--port", "8080"]

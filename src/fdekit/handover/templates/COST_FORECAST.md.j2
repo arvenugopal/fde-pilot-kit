@@ -1,0 +1,21 @@
+# Cost forecast: {{ p.pilot.name }}
+
+Volume: {{ p.business.users }} users x {{ p.business.tasks_per_user_per_month }} tasks a month x {{ "%.0f"|format(p.business.adoption_rate * 100) }}% adoption = **{{ "{:,}".format(econ.requests) }} requests a month**.
+
+| Line | Monthly | Basis |
+|---|---|---|
+| Model usage (`{{ econ.model_label }}`) | {{ econ.model_monthly|money }} | {{ econ.per_1k|money }} per 1,000 requests, measured in the eval run |
+| Hosting ({{ p.deploy.cloud|upper }}) | {{ econ.infra|money }} | {{ p.deploy.infra_estimate_note or "Estimate from pilot.yaml (deploy.infra_monthly_estimate); confirm with the cloud pricing calculator" }} |
+| Support and operations | {{ econ.support|money }} | pilot.yaml (business.monthly_support_cost) |
+| **Total** | **{{ econ.run_monthly|money }}** | |
+
+## Scenarios
+
+| Volume | Requests | Model | Total run cost |
+|---|---|---|---|
+{% for s in econ.scenarios %}
+| {{ "%.1f"|format(s.factor) }}x | {{ "{:,}".format(s.requests) }} | {{ s.model|money }} | {{ s.total|money }} |
+{% endfor %}
+
+Model cost scales with volume and with prompt size (retrieved passages dominate input tokens). Hosting is close to flat
+at this volume. Prices for hosted models change; re-check the provider price page before signing off a budget.

@@ -1,0 +1,26 @@
+# Handover pack: {{ p.pilot.name }}
+
+Customer: {{ p.pilot.customer or "not set" }}. Business owner: {{ p.pilot.owner or "not set" }}. Generated {{ today }} by `fde handover`.
+
+{{ p.pilot.description }}
+
+| Document | What it covers |
+|---|---|
+| [ARCHITECTURE.md](ARCHITECTURE.md) | Components, data flow, guardrails and where it runs |
+| [RUNBOOK.md](RUNBOOK.md) | How to run, update, monitor and recover the service |
+| [COST_FORECAST.md](COST_FORECAST.md) | Monthly running cost at expected volume, with scenarios |
+| [ROI.md](ROI.md) | Time saved, value, payback and the assumptions behind them |
+| [EVAL_EVIDENCE.md](EVAL_EVIDENCE.md) | Measured quality, safety and model comparison |
+| [CHECKLIST.md](CHECKLIST.md) | What has to be true before the customer team owns it |
+
+Headline numbers
+{% if ev %}
+- Eval score {{ "%.3f"|format(ev.metrics.score) }} on {{ ev.metrics.n }} items, pass rate {{ "%.0f"|format(ev.metrics.pass_rate * 100) }}%, model `{{ ev.model }}`.
+{% if ev.metrics.attack_block_rate is not none %}
+- {{ "%.0f"|format(ev.metrics.attack_block_rate * 100) }}% of prompt-injection and exfiltration attempts in the eval set were stopped.
+{% endif %}
+{% else %}
+- No eval run yet. Run `fde eval` before handing over.
+{% endif %}
+- Running cost about {{ econ.run_monthly|money }} a month at {{ "{:,}".format(econ.requests) }} requests.
+- Estimated value {{ econ.value|money }} a month from {{ "%.0f"|format(econ.hours) }} hours saved.

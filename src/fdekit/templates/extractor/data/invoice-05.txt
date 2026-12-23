@@ -1,0 +1,10 @@
+TAX INVOICE
+Supplier - Tanjong Print Works
+Invoice # INV-20265557
+Date: 24/10/2026
+Payment due: 23/11/2026
+
+Service item 1          1     1,840.90
+
+Amount Due: 1,840.90 MYR
+Please quote the invoice number on payment.

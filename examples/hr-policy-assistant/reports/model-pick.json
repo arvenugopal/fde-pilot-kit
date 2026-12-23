@@ -1,0 +1,46 @@
+{
+  "recommended": "baseline:extractive",
+  "reason": "Highest weighted rank (1.000) with score 1.000, p95 2 ms and about USD 0.00 a month in model cost.",
+  "monthly_requests": 600,
+  "rows": [
+    {
+      "label": "baseline:extractive",
+      "status": "ok",
+      "score": 1.0,
+      "pass_rate": 1.0,
+      "p95_ms": 2.19,
+      "cost_per_1k": 0.0,
+      "monthly_cost": 0.0,
+      "errors": 0,
+      "rank_score": 1.0,
+      "note": "",
+      "local": true
+    },
+    {
+      "label": "ollama:llama3.2:3b",
+      "status": "unavailable",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "p95_ms": 0.0,
+      "cost_per_1k": 0.0,
+      "monthly_cost": 0.0,
+      "errors": 0,
+      "rank_score": 0.0,
+      "note": "Ollama not reachable at http://localhost:11434 (ConnectError)",
+      "local": true
+    },
+    {
+      "label": "ollama:qwen2.5:7b",
+      "status": "unavailable",
+      "score": 0.0,
+      "pass_rate": 0.0,
+      "p95_ms": 0.0,
+      "cost_per_1k": 0.0,
+      "monthly_cost": 0.0,
+      "errors": 0,
+      "rank_score": 0.0,
+      "note": "Ollama not reachable at http://localhost:11434 (ConnectError)",
+      "local": true
+    }
+  ]
+}

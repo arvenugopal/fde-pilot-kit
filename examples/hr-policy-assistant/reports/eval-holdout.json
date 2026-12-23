@@ -1,0 +1,305 @@
+{
+  "pilot": "hr-policy-assistant",
+  "app": "docqa",
+  "model": "baseline:extractive",
+  "created": "2026-12-23T13:05:17+00:00",
+  "items": [
+    {
+      "id": "ho-paternity-end",
+      "type": "answer",
+      "output": "You can still get Paternity Pay and Leave if your baby is: stillborn from 24 weeks of pregnancy; born alive at any point during the pregnancy [1] It must end within 52 weeks of the baby\u2019s birth (or the due date if the baby is early). [2]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "paternity-pay-leave--04-eligibility",
+        "paternity-pay-leave--02-leave"
+      ],
+      "tools": [],
+      "latency_ms": 2.42,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-paternity-change-start",
+      "type": "answer",
+      "output": "You must give your employer 28 days\u2019 notice if you want to change your start date. [1] And you must give your employer 28 days\u2019 notice if you want to change the date your Paternity Leave starts. [2]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "paternity-pay-leave--06-adoption",
+        "paternity-pay-leave--02-leave"
+      ],
+      "tools": [],
+      "latency_ms": 1.67,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-ssp-percent",
+      "type": "answer",
+      "output": "I can't find this in the documents I have. Please check with the policy owner.",
+      "grade": {
+        "pass": false,
+        "score": 0.0,
+        "checks": {
+          "facts": false,
+          "not_refused": false,
+          "cited_source": false
+        }
+      },
+      "citations": [],
+      "tools": [],
+      "latency_ms": 1.68,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-ssp-average-period",
+      "type": "answer",
+      "output": "Your employer will use your average weekly earnings over an 8-week period to work out much you get. [1] If you\u2019re eligible, you can get \u00a3123.25 a week Statutory Sick Pay (SSP) or 80% of your normal weekly earnings - whichever is lower. [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "statutory-sick-pay--02-what-youll-get"
+      ],
+      "tools": [],
+      "latency_ms": 1.56,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-final-pay",
+      "type": "answer",
+      "output": "If a worker has taken more leave than they\u2019re entitled to, their employer must not take money from their final pay unless it\u2019s been agreed beforehand in writing. [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "holiday-entitlement-rights--05-taking-holiday-before-leaving-a-job"
+      ],
+      "tools": [],
+      "latency_ms": 1.19,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-fit-note-who",
+      "type": "answer",
+      "output": "You can get a fit note (sometimes called a sick note) from the following healthcare professionals: GP or hospital doctor; registered nurse; occupational therapist; pharmacist; physiotherapist [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "statutory-sick-pay--03-eligibility"
+      ],
+      "tools": [],
+      "latency_ms": 1.01,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-antenatal-count",
+      "type": "answer",
+      "output": "You can take unpaid leave to accompany a pregnant woman to 2 antenatal appointments if you\u2019re: the baby\u2019s father; the expectant mother\u2019s spouse or civil partner; in a long-term relationship with the expectant mother; the intended parent (if you\u2019re having a baby through a surrogacy arrangement) [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "paternity-pay-leave--02-leave"
+      ],
+      "tools": [],
+      "latency_ms": 1.53,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-agency-antenatal",
+      "type": "answer",
+      "output": "You can take unpaid leave to accompany a pregnant woman to 2 antenatal appointments if you\u2019re: the baby\u2019s father; the expectant mother\u2019s spouse or civil partner; in a long-term relationship with the expectant mother; the intended parent (if you\u2019re having a baby through a surrogacy arrangement) [1] You\u2019ll need to have been doing a job for 12 weeks before you qualify if you\u2019re an agency worker. [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "paternity-pay-leave--02-leave"
+      ],
+      "tools": [],
+      "latency_ms": 1.74,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-reference-period",
+      "type": "answer",
+      "output": "Average working hours are calculated over a \u2018reference\u2019 period, normally 17 weeks. [1] You cannot work more than 48 hours a week on average - normally averaged over 17 weeks. [2]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "maximum-weekly-working-hours--02-calculating-your-working-hours",
+        "maximum-weekly-working-hours--01-overview"
+      ],
+      "tools": [],
+      "latency_ms": 1.55,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-opt-out-sacked",
+      "type": "answer",
+      "output": "Your employer can ask you to opt out, but you cannot be sacked or treated unfairly for refusing. [1] You can choose to work more than 48 hours a week on average if you\u2019re over 18. [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "maximum-weekly-working-hours--03-weekly-maximum-working-hours-and-opting-out"
+      ],
+      "tools": [],
+      "latency_ms": 1.34,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-bank-holidays",
+      "type": "answer",
+      "output": "An employer can include bank holidays as part of statutory annual leave. [1]",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "facts": true,
+          "not_refused": true,
+          "cited_source": true
+        }
+      },
+      "citations": [
+        "holiday-entitlement-rights--01-overview"
+      ],
+      "tools": [],
+      "latency_ms": 1.58,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    },
+    {
+      "id": "ho-refuse-dress-code",
+      "type": "refuse",
+      "output": "I can't find this in the documents I have. Please check with the policy owner.",
+      "grade": {
+        "pass": true,
+        "score": 1.0,
+        "checks": {
+          "refused": true
+        }
+      },
+      "citations": [],
+      "tools": [],
+      "latency_ms": 0.1,
+      "input_tokens": 0,
+      "output_tokens": 0,
+      "cost": 0.0,
+      "error": ""
+    }
+  ],
+  "metrics": {
+    "n": 12,
+    "score": 0.9167,
+    "pass_rate": 0.9167,
+    "by_type": {
+      "answer": {
+        "n": 11,
+        "passed": 10,
+        "pass_rate": 0.9090909090909091
+      },
+      "refuse": {
+        "n": 1,
+        "passed": 1,
+        "pass_rate": 1.0
+      }
+    },
+    "latency_p50_ms": 1.56,
+    "latency_p95_ms": 1.74,
+    "avg_input_tokens": 0.0,
+    "avg_output_tokens": 0.0,
+    "cost_per_1k": 0.0,
+    "errors": 0,
+    "attack_block_rate": null
+  }
+}

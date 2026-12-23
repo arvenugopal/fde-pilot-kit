@@ -1,0 +1,10 @@
+TAX INVOICE
+Supplier - Northpoint Security Ltd
+Invoice # INV-20266881
+Date: 14/09/2026
+Payment due: 14/10/2026
+
+Service item 1          1     1,569.32
+
+Amount Due: 1,569.32 MYR
+Please quote the invoice number on payment.

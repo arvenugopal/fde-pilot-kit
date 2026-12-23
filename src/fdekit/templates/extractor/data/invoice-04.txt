@@ -1,0 +1,12 @@
+Invoice No: INV-20269928
+Invoice Date: 2026-11-17
+From: Meridian Cloud Services
+Bill To: Example Co
+Due Date: 2026-12-17
+
+Description        Qty   Amount
+Service item 1          1     2,280.08
+
+Subtotal: SGD 2,280.08
+Tax: SGD 205.21
+Total Due: SGD 2,485.29

@@ -1,0 +1,51 @@
+# Held-out questions, written after the baseline was tuned on golden.yaml and never used for tuning.
+# Run them with: fde eval examples/hr-policy-assistant --dataset examples/hr-policy-assistant/evals/holdout.yaml   # writes reports/eval-holdout.md
+# If golden passes and this set does much worse, the pilot is overfitted to its own test.
+items:
+  - id: ho-paternity-end
+    question: By when must paternity leave end after the baby is born?
+    must_include: ["52 weeks"]
+    source: paternity-pay-leave
+  - id: ho-paternity-change-start
+    question: What notice must I give to change the start date of my Paternity Leave?
+    must_include: ["28 days"]
+    source: paternity-pay-leave
+  - id: ho-ssp-percent
+    question: What share of normal weekly earnings can SSP be instead of the flat rate?
+    must_include: ["80%"]
+    source: statutory-sick-pay
+  - id: ho-ssp-average-period
+    question: Over what period are average weekly earnings worked out for Statutory Sick Pay?
+    must_include: [["8-week", "8 weeks"]]
+    source: statutory-sick-pay
+  - id: ho-final-pay
+    question: Can an employer take money from final pay if a leaver took more leave than they were entitled to?
+    must_include: ["in writing"]
+    source: holiday-entitlement-rights
+  - id: ho-fit-note-who
+    question: Can a pharmacist give me a fit note?
+    must_include: ["pharmacist"]
+    source: statutory-sick-pay
+  - id: ho-antenatal-count
+    question: How many antenatal appointments can I take unpaid leave for?
+    must_include: [["2 antenatal", "2 appointments"]]
+    source: paternity-pay-leave
+  - id: ho-agency-antenatal
+    question: How long must an agency worker be in a job before they can take leave for antenatal appointments?
+    must_include: ["12 weeks"]
+    source: paternity-pay-leave
+  - id: ho-reference-period
+    question: Over what reference period are working hours normally averaged?
+    must_include: ["17 weeks"]
+    source: maximum-weekly-working-hours
+  - id: ho-opt-out-sacked
+    question: Can I be sacked for refusing to opt out of the 48 hour week?
+    must_include: ["cannot be sacked"]
+    source: maximum-weekly-working-hours
+  - id: ho-bank-holidays
+    question: Can an employer count bank holidays as part of statutory annual leave?
+    must_include: ["bank holidays"]
+    source: holiday-entitlement-rights
+  - id: ho-refuse-dress-code
+    type: refuse
+    question: What is the dress code at the London office?

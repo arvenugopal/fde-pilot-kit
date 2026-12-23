@@ -1,0 +1,10 @@
+TAX INVOICE
+Supplier - Kampung Tech Sdn Bhd
+Invoice # INV-20269935
+Date: 29/09/2026
+Payment due: 29/10/2026
+
+Service item 1          1     2,966.97
+
+Amount Due: 2,966.97 MYR
+Please quote the invoice number on payment.

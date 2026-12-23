@@ -1,0 +1,12 @@
+Invoice No: INV-20265012
+Invoice Date: 2026-09-15
+From: Harbourline Logistics Pte Ltd
+Bill To: Example Co
+Due Date: 2026-10-15
+
+Description        Qty   Amount
+Service item 1          1     2,986.88
+
+Subtotal: SGD 2,986.88
+Tax: SGD 268.82
+Total Due: SGD 3,255.70

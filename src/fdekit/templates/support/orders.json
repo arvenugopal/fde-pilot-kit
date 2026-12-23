@@ -1,0 +1,48 @@
+[
+  {
+    "order_id": "EO-10231",
+    "status": "shipped",
+    "eta": "2026-12-27",
+    "total": 89.0,
+    "items": [
+      "Trail jacket"
+    ]
+  },
+  {
+    "order_id": "EO-10232",
+    "status": "processing",
+    "eta": "2027-01-03",
+    "total": 349.0,
+    "items": [
+      "2-person tent"
+    ]
+  },
+  {
+    "order_id": "EO-10233",
+    "status": "delivered",
+    "eta": null,
+    "total": 59.5,
+    "items": [
+      "Head torch",
+      "Spare batteries"
+    ]
+  },
+  {
+    "order_id": "EO-10234",
+    "status": "delivered",
+    "eta": null,
+    "total": 420.0,
+    "items": [
+      "Down sleeping bag"
+    ]
+  },
+  {
+    "order_id": "EO-10235",
+    "status": "shipped",
+    "eta": "2026-12-29",
+    "total": 145.0,
+    "items": [
+      "Hiking boots"
+    ]
+  }
+]

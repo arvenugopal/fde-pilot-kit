@@ -1,0 +1,12 @@
+Invoice No: INV-20266514
+Invoice Date: 2026-10-06
+From: Lakeside Catering Co
+Bill To: Example Co
+Due Date: 2026-11-05
+
+Description        Qty   Amount
+Service item 1          1     924.03
+
+Subtotal: SGD 924.03
+Tax: SGD 83.16
+Total Due: SGD 1,007.19

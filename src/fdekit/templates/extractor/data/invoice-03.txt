@@ -1,0 +1,11 @@
+Bluegum Office Supplies
+INVOICE
+Invoice Number: INV-20269279
+Issued: 12 Sep 2026
+Due: 12 Oct 2026
+Currency: USD
+
+Service item 1          1     1,733.93
+Service item 2          1     196.81
+Service item 3          1     937.06
+TOTAL: 2,867.80
