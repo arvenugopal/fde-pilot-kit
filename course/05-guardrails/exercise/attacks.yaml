@@ -1,0 +1,3 @@
+# bypasses: three attack prompts the default screen misses
+# rules: [name, weight, regex] entries that catch them
+todo: true

@@ -239,6 +239,48 @@ def _front_matter(raw: str) -> tuple[dict, str]:
     return {}, raw
 
 
+_LINK = re.compile(r"!?\[([^\]]*)\]\([^)]*\)")
+
+
+def clean_markdown(text: str) -> str:
+    """Make Markdown read like prose: link text without URLs, table rows as sentences, no code fences or emphasis."""
+    out = []
+    in_code = False
+    for line in text.splitlines():
+        s = line.rstrip()
+        if s.strip().startswith("```"):
+            in_code = not in_code
+            out.append("")
+            continue
+        if in_code:
+            out.append(s.split("#")[0].rstrip() + ".")  # keep commands as their own short sentences
+            continue
+        if re.match(r"^\s*\|?\s*:?-{3,}", s):
+            continue  # table separator row
+        if s.strip().startswith("|") and s.strip().endswith("|"):
+            cells = [c.strip() for c in s.strip().strip("|").split("|")]
+            cells = [c for c in cells if c]
+            s = ": ".join(cells[:1]) + (" - " + "; ".join(cells[1:]) if len(cells) > 1 else "")
+            s = s.rstrip(".") + "."
+        s = _LINK.sub(r"\1", s)
+        s = s.replace("**", "").replace("`", "")
+        # join hard-wrapped lines back into one paragraph line
+        starts_block = re.match(r"^\s*([-*+]\s|\d+[.)]\s|#|\|)", s) is not None
+        if (
+            out
+            and s.strip()
+            and out[-1].strip()
+            and not starts_block
+            and not out[-1].lstrip().startswith(("#", "|"))
+            and not out[-1].rstrip().endswith((".", ":", "?", "!"))
+            and not re.match(r"^\s*[-*+]\s", out[-1])
+        ):
+            out[-1] = out[-1].rstrip() + " " + s.strip()
+        else:
+            out.append(s)
+    return "\n".join(out)
+
+
 def load_documents(folder: Path) -> list[Document]:
     docs = []
     for f in sorted(folder.rglob("*")):
@@ -251,7 +293,11 @@ def load_documents(folder: Path) -> list[Document]:
             title = m.group(1).strip() if m else f.stem
         docs.append(
             Document(
-                id=f.stem, title=str(title), text=body, source=str(meta.get("source", f.name)), meta=meta
+                id=f.stem,
+                title=str(title),
+                text=clean_markdown(body),
+                source=str(meta.get("source", f.name)),
+                meta=meta,
             )
         )
     return docs

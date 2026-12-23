@@ -1,0 +1,112 @@
+# Synthetic motor claim forms (names and numbers are made up). Expected values come from the generator.
+items:
+- id: claim-01
+  type: extract
+  document: ../data/claim-01.txt
+  expected:
+    claim_ref: CLM-26-95319
+    policy_number: MTR-514002
+    insured_name: Nur Aisyah binti Rahman
+    vehicle_reg: WXY 1234
+    accident_date: '2026-09-11'
+    repair_cost: 13311.82
+    police_report: 'Yes'
+- id: claim-02
+  type: extract
+  document: ../data/claim-02.txt
+  expected:
+    claim_ref: CLM-26-57931
+    policy_number: MTR-198702
+    insured_name: Tan Wei Ming
+    vehicle_reg: BKT 889
+    accident_date: '2026-08-10'
+    repair_cost: 11640.82
+    police_report: 'Yes'
+- id: claim-03
+  type: extract
+  document: ../data/claim-03.txt
+  expected:
+    claim_ref: CLM-26-66838
+    policy_number: MTR-190122
+    insured_name: Rajesh Kumar a/l Subramaniam
+    vehicle_reg: JQA 5521
+    accident_date: '2026-10-04'
+    repair_cost: 3634.02
+    police_report: 'No'
+- id: claim-04
+  type: extract
+  document: ../data/claim-04.txt
+  expected:
+    claim_ref: CLM-26-65642
+    policy_number: MTR-677814
+    insured_name: Lim Mei Ling
+    vehicle_reg: PKN 7310
+    accident_date: '2026-08-09'
+    repair_cost: 3976.75
+    police_report: 'Yes'
+- id: claim-05
+  type: extract
+  document: ../data/claim-05.txt
+  expected:
+    claim_ref: CLM-26-92657
+    policy_number: MTR-334083
+    insured_name: Ahmad Faizal bin Osman
+    vehicle_reg: VBC 42
+    accident_date: '2026-10-12'
+    repair_cost: 2434.19
+    police_report: 'Yes'
+- id: claim-06
+  type: extract
+  document: ../data/claim-06.txt
+  expected:
+    claim_ref: CLM-26-38977
+    policy_number: MTR-151998
+    insured_name: Siti Hajar binti Ismail
+    vehicle_reg: WMM 9087
+    accident_date: '2026-10-13'
+    repair_cost: 8529.15
+    police_report: 'Yes'
+- id: claim-07
+  type: extract
+  document: ../data/claim-07.txt
+  expected:
+    claim_ref: CLM-26-64937
+    policy_number: MTR-403677
+    insured_name: Wong Kar Hoe
+    vehicle_reg: BNH 3316
+    accident_date: '2026-10-11'
+    repair_cost: 12131.78
+    police_report: 'Yes'
+- id: claim-08
+  type: extract
+  document: ../data/claim-08.txt
+  expected:
+    claim_ref: CLM-26-83434
+    policy_number: MTR-423466
+    insured_name: Priya Devi a/p Muthu
+    vehicle_reg: KCD 6412
+    accident_date: '2026-10-09'
+    repair_cost: 2354.86
+    police_report: 'Yes'
+- id: claim-09
+  type: extract
+  document: ../data/claim-09.txt
+  expected:
+    claim_ref: CLM-26-34624
+    policy_number: MTR-769949
+    insured_name: Chong Li Ying
+    vehicle_reg: ABC 778
+    accident_date: '2026-08-14'
+    repair_cost: 8477.12
+    police_report: 'No'
+- id: claim-10
+  type: extract
+  document: ../data/claim-10.txt
+  expected:
+    claim_ref: CLM-26-83972
+    policy_number: MTR-165839
+    insured_name: Mohd Hafiz bin Yusof
+    vehicle_reg: WTR 2205
+    accident_date: '2026-08-13'
+    repair_cost: 8030.23
+    police_report: 'Yes'

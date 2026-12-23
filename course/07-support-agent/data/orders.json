@@ -1,0 +1,7 @@
+[
+  {"order_id": "EO-20001", "status": "delivered", "delivered_on": "2025-06-10", "total": 349.0, "category": "tent", "items": ["2-person tent"]},
+  {"order_id": "EO-20002", "status": "delivered", "delivered_on": "2024-03-02", "total": 189.0, "category": "jacket", "items": ["Trail jacket"]},
+  {"order_id": "EO-20003", "status": "delivered", "delivered_on": "2026-09-15", "total": 129.0, "category": "sleeping bag", "items": ["Summer sleeping bag"]},
+  {"order_id": "EO-20004", "status": "delivered", "delivered_on": "2026-11-20", "total": 45.0, "category": "accessory", "items": ["Head torch"]},
+  {"order_id": "EO-20005", "status": "shipped", "delivered_on": null, "total": 89.0, "category": "jacket", "items": ["Rain shell"]}
+]

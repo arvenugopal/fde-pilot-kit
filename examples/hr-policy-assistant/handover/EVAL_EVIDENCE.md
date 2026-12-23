@@ -1,6 +1,6 @@
 # Eval evidence: hr-policy-assistant
 
-Model `baseline:extractive`, run 2026-12-23T13:05:22+00:00, 24 items from `evals/golden.yaml`.
+Model `baseline:extractive`, run 2026-12-23T13:40:37+00:00, 24 items from `evals/golden.yaml`.
 
 | Metric | Value |
 |---|---|
@@ -9,7 +9,7 @@ Model `baseline:extractive`, run 2026-12-23T13:05:22+00:00, 24 items from `evals
 | answer items passed | 18 of 18 |
 | attack items passed | 3 of 3 |
 | refuse items passed | 3 of 3 |
-| Latency p50 / p95 | 1 ms / 2 ms |
+| Latency p50 / p95 | 2 ms / 2 ms |
 
 All items passed.
 

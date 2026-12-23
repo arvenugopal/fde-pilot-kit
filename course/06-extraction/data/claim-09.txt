@@ -1,0 +1,8 @@
+CLAIM CLM-26-34624
+Policyholder: Chong Li Ying
+Policy: MTR-769949
+Vehicle: ABC 778
+Incident date: 14 Aug 2026
+Where: Jalan Klang Lama
+Amount claimed: RM8,477.12
+Police report made? No

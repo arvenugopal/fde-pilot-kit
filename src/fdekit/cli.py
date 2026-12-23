@@ -178,6 +178,35 @@ def cmd_guard(args) -> int:
     return 1 if v.flagged else 0
 
 
+def _course_dir() -> Path:
+    here = Path.cwd() / "course"
+    if here.is_dir():
+        return here
+    return Path(__file__).resolve().parents[2] / "course"
+
+
+def cmd_learn(args) -> int:
+    course = _course_dir()
+    modules = sorted(p for p in course.glob("[0-9][0-9]-*") if p.is_dir())
+    if not modules:
+        print("no course folder found; run this from the repository root", file=sys.stderr)
+        return 2
+    if args.action == "list":
+        for m in modules:
+            title = (m / "README.md").read_text().splitlines()[0].lstrip("# ").strip()
+            print(f"{m.name[:2]}  {title}")
+        return 0
+    match = [m for m in modules if m.name.startswith(str(args.module).zfill(2))]
+    if not match:
+        print(f"no module {args.module}", file=sys.stderr)
+        return 2
+    import subprocess
+
+    return subprocess.call(
+        [sys.executable, "-m", "pytest", "-q", "-p", "no:cacheprovider", str(match[0] / "checks")]
+    )
+
+
 def cmd_demo(args) -> int:
     """Run the full flow on a pilot: eval, model pick, handover."""
     rc = cmd_eval(
@@ -260,6 +289,11 @@ def build_parser() -> argparse.ArgumentParser:
     s = sub.add_parser("guard", help="screen a piece of text for injection and PII")
     s.add_argument("text")
     s.set_defaults(fn=cmd_guard)
+
+    s = sub.add_parser("learn", help="the course: list modules or check an exercise")
+    s.add_argument("action", choices=["list", "check"])
+    s.add_argument("module", nargs="?", default="01")
+    s.set_defaults(fn=cmd_learn)
 
     s = sub.add_parser("demo", help="eval with gate, model pick and handover in one go")
     s.add_argument("pilot")

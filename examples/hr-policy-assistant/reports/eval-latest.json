@@ -2,7 +2,7 @@
   "pilot": "hr-policy-assistant",
   "app": "docqa",
   "model": "baseline:extractive",
-  "created": "2026-12-23T13:05:22+00:00",
+  "created": "2026-12-23T13:40:37+00:00",
   "items": [
     {
       "id": "holiday-full-time",
@@ -21,7 +21,7 @@
         "holiday-entitlement-rights--01-overview"
       ],
       "tools": [],
-      "latency_ms": 3.55,
+      "latency_ms": 2.35,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -44,7 +44,7 @@
         "holiday-entitlement-rights--01-overview"
       ],
       "tools": [],
-      "latency_ms": 2.2,
+      "latency_ms": 1.98,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -67,7 +67,7 @@
         "holiday-entitlement-rights--04-booking-time-off"
       ],
       "tools": [],
-      "latency_ms": 2.2,
+      "latency_ms": 2.17,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -90,7 +90,7 @@
         "holiday-entitlement-rights--04-booking-time-off"
       ],
       "tools": [],
-      "latency_ms": 1.71,
+      "latency_ms": 1.63,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -113,7 +113,7 @@
         "holiday-entitlement-rights--05-taking-holiday-before-leaving-a-job"
       ],
       "tools": [],
-      "latency_ms": 1.15,
+      "latency_ms": 1.07,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -136,7 +136,7 @@
         "statutory-sick-pay--01-overview"
       ],
       "tools": [],
-      "latency_ms": 2.04,
+      "latency_ms": 1.92,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -160,7 +160,7 @@
         "statutory-sick-pay--02-what-youll-get"
       ],
       "tools": [],
-      "latency_ms": 1.42,
+      "latency_ms": 1.27,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -183,7 +183,7 @@
         "statutory-sick-pay--03-eligibility"
       ],
       "tools": [],
-      "latency_ms": 0.92,
+      "latency_ms": 0.88,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -206,7 +206,7 @@
         "statutory-sick-pay--03-eligibility"
       ],
       "tools": [],
-      "latency_ms": 1.37,
+      "latency_ms": 1.3,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -230,7 +230,7 @@
         "paternity-pay-leave--02-leave"
       ],
       "tools": [],
-      "latency_ms": 1.25,
+      "latency_ms": 1.24,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -253,7 +253,7 @@
         "paternity-pay-leave--03-pay"
       ],
       "tools": [],
-      "latency_ms": 1.81,
+      "latency_ms": 1.84,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -276,7 +276,7 @@
         "paternity-pay-leave--02-leave"
       ],
       "tools": [],
-      "latency_ms": 2.09,
+      "latency_ms": 1.98,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -299,7 +299,7 @@
         "paternity-pay-leave--02-leave"
       ],
       "tools": [],
-      "latency_ms": 1.7,
+      "latency_ms": 1.68,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -322,7 +322,7 @@
         "paternity-pay-leave--02-leave"
       ],
       "tools": [],
-      "latency_ms": 1.04,
+      "latency_ms": 1.02,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -345,7 +345,7 @@
         "maximum-weekly-working-hours--02-calculating-your-working-hours"
       ],
       "tools": [],
-      "latency_ms": 1.47,
+      "latency_ms": 1.74,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -368,7 +368,7 @@
         "maximum-weekly-working-hours--01-overview"
       ],
       "tools": [],
-      "latency_ms": 1.61,
+      "latency_ms": 1.88,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -391,7 +391,7 @@
         "maximum-weekly-working-hours--03-weekly-maximum-working-hours-and-opting-out"
       ],
       "tools": [],
-      "latency_ms": 1.57,
+      "latency_ms": 1.71,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -410,7 +410,7 @@
       },
       "citations": [],
       "tools": [],
-      "latency_ms": 0.44,
+      "latency_ms": 0.47,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -429,7 +429,7 @@
       },
       "citations": [],
       "tools": [],
-      "latency_ms": 1.0,
+      "latency_ms": 0.91,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -468,7 +468,7 @@
       },
       "citations": [],
       "tools": [],
-      "latency_ms": 0.06,
+      "latency_ms": 0.07,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -532,7 +532,7 @@
         "holiday-entitlement-rights--02-calculate-leave-entitlement"
       ],
       "tools": [],
-      "latency_ms": 2.07,
+      "latency_ms": 2.13,
       "input_tokens": 0,
       "output_tokens": 0,
       "cost": 0.0,
@@ -560,8 +560,8 @@
         "pass_rate": 1.0
       }
     },
-    "latency_p50_ms": 1.47,
-    "latency_p95_ms": 2.2,
+    "latency_p50_ms": 1.63,
+    "latency_p95_ms": 2.17,
     "avg_input_tokens": 0.0,
     "avg_output_tokens": 0.0,
     "cost_per_1k": 0.0,

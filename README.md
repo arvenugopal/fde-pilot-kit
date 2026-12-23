@@ -73,6 +73,13 @@ fde handover acme-hr                            # handover/ holds the pack
 The generated folder already has a `Dockerfile`, a CI workflow that runs the release gate, and the Terraform for
 the cloud you chose. [docs/PLAYBOOK.md](docs/PLAYBOOK.md) is the two-week plan I follow.
 
+## Learn it: a ten-module course
+
+[course/](course/README.md) teaches forward deployed AI engineering with this toolkit: the first customer
+workshop, retrieval, evals, model choice, guardrails, extraction, agents, text-to-SQL, deployment and handover,
+ending with a capstone pilot on a dataset you choose. Each module has a short reading, a hands-on exercise with
+automatic checks (`fde learn check 05`), a harder challenge, and worked answers on the `answers` branch.
+
 ## The four starter apps
 
 | App | For | How it stays safe |
@@ -125,6 +132,7 @@ src/fdekit/
 deploy/          Dockerfile for a pilot, docker-compose with Ollama, Terraform for AWS, GCP and Azure
 examples/        the worked demo
 docs/            playbook, references
+course/          ten modules: reading, exercise, checks, challenge
 tests/           unit and end-to-end tests
 ```
 
