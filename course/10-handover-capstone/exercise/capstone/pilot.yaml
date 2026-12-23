@@ -1,0 +1,62 @@
+# Pilot configuration. Every fde command reads this file.
+pilot:
+  name: toolkit-docs-assistant
+  customer: Engineers adopting fde-pilot-kit (capstone)
+  app: docqa
+  owner: ""                 # business owner who signs off the numbers
+  description: Engineers ask how to use the toolkit and get answers with the documentation page cited.
+
+data:
+  path: data                # Markdown or text files; front matter `title:` and `source:` are used in citations
+  chunk_size: 900
+  chunk_overlap: 150
+
+model:                      # what `fde serve` and `fde ask` use
+  provider: baseline        # baseline needs nothing installed; switch to ollama once you have pulled a model
+  name: extractive
+
+candidates:                 # what `fde pick` compares; unavailable ones are reported, not fatal
+  - {provider: baseline, name: extractive}
+  - {provider: ollama, name: "llama3.2:3b"}
+  - {provider: ollama, name: "qwen2.5:7b"}
+  # - {provider: openai, name: gpt-4o-mini, price_in_per_mtok: 0.15, price_out_per_mtok: 0.60}   # example prices, check the vendor page
+  # - {provider: anthropic, name: claude-opus-5-6, price_in_per_mtok: 4.0, price_out_per_mtok: 20.0}
+
+retrieval:
+  top_k: 4
+  min_score: 1.0            # below this the app refuses instead of guessing
+
+guardrails:
+  pii_masking: true
+  injection_check: true
+  block_on_injection: true
+  screen_context: true      # drop retrieved passages that carry planted instructions
+  audit_log: .fde/audit.jsonl   # use "stdout" in the cloud
+
+evals:
+  dataset: evals/golden.yaml
+  baseline: evals/baseline.json
+  min_score: 0.7
+  max_drop: 0.03
+
+picker:
+  weights: {quality: 0.6, latency: 0.15, cost: 0.25}
+  min_quality: 0.7
+  max_p95_latency_ms: 10000
+  local_only: false
+
+business:
+  currency: USD
+  users: 300
+  tasks_per_user_per_month: 4
+  minutes_saved_per_task: 6
+  loaded_hourly_cost: 40
+  adoption_rate: 0.5
+  build_cost: 15000
+  monthly_support_cost: 300
+
+deploy:
+  cloud: aws
+  region: ap-southeast-1
+  infra_monthly_estimate: 60
+  infra_estimate_note: Example figure for one small always-on container; replace with your cloud pricing calculator result

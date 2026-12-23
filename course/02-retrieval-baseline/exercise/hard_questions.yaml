@@ -1,2 +1,14 @@
-# Challenge (optional): three questions the baseline gets wrong, in the eval item format.
-todo: true
+# Paraphrased questions: the words differ from the page, so keyword retrieval struggles.
+items:
+  - id: hard-earnings-share
+    question: What share of my usual pay can SSP be instead of the flat amount?
+    must_include: ["80%"]
+    source: statutory-sick-pay
+  - id: hard-twins
+    question: Do I get double paternity leave if we have twins?
+    must_include: ["same amount of leave"]
+    source: paternity-pay-leave
+  - id: hard-young-workers
+    question: What's the daily cap on hours for a 16 year old?
+    must_include: ["8 hours a day"]
+    source: maximum-weekly-working-hours

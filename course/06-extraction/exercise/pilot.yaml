@@ -1,2 +1,46 @@
-# Starter file: write an extractor pilot here (see src/fdekit/templates/extractor/pilot.yaml for the format).
-todo: true
+pilot:
+  name: motor-claims-extraction
+  customer: Selangor General Insurance (course scenario)
+  app: extractor
+  description: Claims staff drop in motor claim forms and get validated fields for the claims system.
+
+model:
+  provider: baseline
+  name: rules
+
+extractor:
+  fields:
+    - name: claim_ref
+      type: string
+      required: true
+      labels: ["Claim Reference", "Ref no.", "CLAIM"]
+      pattern: '\b(CLM-\d{2}-\d{5})\b'
+    - name: policy_number
+      type: string
+      required: true
+      labels: ["Policy Number", "Policy no.", "Policy"]
+    - name: insured_name
+      type: string
+      required: true
+      labels: ["Insured Name", "Name of insured", "Policyholder"]
+    - name: vehicle_reg
+      type: string
+      labels: ["Vehicle Registration", "Registration no.", "Vehicle"]
+    - name: accident_date
+      type: date
+      required: true
+      labels: ["Date of Accident", "Accident date", "Incident date"]
+    - name: repair_cost
+      type: number
+      required: true
+      labels: ["Estimated Repair Cost", "Repair estimate", "Amount claimed"]
+    - name: police_report
+      type: string
+      labels: ["Police Report Lodged", "Police report made?", "Police report"]
+
+guardrails:
+  audit_log: ""
+
+evals:
+  dataset: ../evals.yaml
+  min_score: 0.9

@@ -1,2 +1,48 @@
-# Starter file. Replace `todo: true` with your intake (see src/fdekit/templates/intake.yaml for the format).
-todo: true
+customer: Selangor General Insurance
+weights: {value: 0.35, data_readiness: 0.25, risk: 0.2, effort: 0.2}
+use_cases:
+  - name: Agent knowledge assistant
+    pattern: question answering
+    owner: Head of Contact Centre
+    value: 4
+    data_readiness: 5
+    risk: 2
+    effort: 2
+    success_metric: Lookup time per call down from 4 to 2 minutes within 8 weeks
+    blockers: []
+  - name: Motor claims form extraction
+    pattern: extraction
+    owner: Claims Operations Lead
+    value: 5
+    data_readiness: 2
+    risk: 3
+    effort: 4
+    success_metric: 95% field accuracy on typed forms, 60% of forms keyed with no manual edit
+    blockers: []
+  - name: Automatic claim approval under RM 3,000
+    pattern: support
+    owner: CEO
+    value: 5
+    data_readiness: 3
+    risk: 5
+    effort: 4
+    success_metric: 40% of small claims approved within 1 hour
+    blockers: ["fully automated regulated decision; compliance not consulted"]
+  - name: Customer WhatsApp bot
+    pattern: support
+    owner: Head of Marketing
+    value: 3
+    data_readiness: 2
+    risk: 3
+    effort: 5
+    success_metric: 25% of renewal questions answered without an agent
+    blockers: []
+  - name: Finance questions over the claims extract
+    pattern: analytics
+    owner: Finance Manager
+    value: 3
+    data_readiness: 5
+    risk: 1
+    effort: 2
+    success_metric: Managers self-serve 20 of the 30 weekly questions
+    blockers: []

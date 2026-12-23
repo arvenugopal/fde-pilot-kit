@@ -1,1 +1,12 @@
-todo: true
+business:
+  currency: RM
+  users: 2000
+  tasks_per_user_per_month: 3
+  adoption_rate: 0.4
+  minutes_saved_per_task: 5
+  loaded_hourly_cost: 35
+  build_cost: 25000
+  monthly_support_cost: 500
+deploy:
+  infra_monthly_estimate: 120
+  infra_estimate_note: One Cloud Run service in asia-southeast1, figure from the customer's pricing calculator

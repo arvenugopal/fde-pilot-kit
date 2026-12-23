@@ -1,0 +1,4 @@
+.fde/
+.terraform/
+*.tfstate*
+.env
