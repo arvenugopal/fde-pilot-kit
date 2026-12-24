@@ -2,7 +2,8 @@
 # Run the tests of the original book's code, one chapter folder at a time
 # (some chapters use the same file names). Only tests that need nothing more
 # than handbook/requirements.txt are listed: no PostgreSQL, Redis, Node or
-# vendor SDKs. Run from the repo root: bash handbook/build/test_original_code.sh
+# vendor SDKs. ch20 test_bisect.py is left out: its expected text depends on the
+# git version. Run from the repo root: bash handbook/build/test_original_code.sh
 set -euo pipefail
 cd "$(dirname "$0")/../code"
 run() { local dir=$1; shift; echo "== $dir"; (cd "$dir" && python3 -m pytest -q -p no:cacheprovider "$@"); }
@@ -23,7 +24,7 @@ run ch17 test_calc_industry.py
 run ch18 test_calc_projects.py
 run ch19 .
 run ch19b .
-run ch20 test_api_client.py test_bisect.py test_crawler.py test_dedupe.py test_fee.py \
+run ch20 test_api_client.py test_crawler.py test_dedupe.py test_fee.py \
   test_job_queue.py test_jump_loop.py test_messy_csv.py test_shrink.py \
   test_stream_consumer.py test_tickets.py
 run ch21 test_ch21_agent_stages.py test_ch21_bugs.py test_ch21_doc_qa.py \

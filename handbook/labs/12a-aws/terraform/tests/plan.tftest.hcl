@@ -2,6 +2,29 @@
 # the mock provider invents IDs and ARNs during the plan.
 mock_provider "aws" {
   override_during = plan
+
+  # Fixed values for the IDs and ARNs that the asserts compare. Without them
+  # the mock invents values that are unknown at plan time.
+  mock_resource "aws_vpc_endpoint" {
+    defaults = {
+      id = "vpce-0123456789abcdef0"
+    }
+  }
+  mock_resource "aws_iam_role" {
+    defaults = {
+      arn = "arn:aws:iam::111122223333:role/sgbank-assist-app"
+    }
+  }
+  mock_resource "aws_kms_key" {
+    defaults = {
+      arn = "arn:aws:kms:ap-southeast-1:111122223333:key/1234abcd-12ab-34cd-56ef-1234567890ab"
+    }
+  }
+  mock_data "aws_caller_identity" {
+    defaults = {
+      account_id = "111122223333"
+    }
+  }
 }
 
 variables {

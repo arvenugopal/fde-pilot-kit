@@ -2,6 +2,24 @@
 # the mock provider invents emails, IDs and names during the plan.
 mock_provider "google" {
   override_during = plan
+
+  # Fixed values for the emails and IDs that the asserts compare. Without
+  # them the mock invents values that are unknown at plan time.
+  mock_resource "google_service_account" {
+    defaults = {
+      email = "kb-assistant@sgbank-ai-dev.iam.gserviceaccount.com"
+    }
+  }
+  mock_resource "google_kms_crypto_key" {
+    defaults = {
+      id = "projects/sgbank-ai-dev/locations/asia-southeast1/keyRings/kb-assistant/cryptoKeys/docs"
+    }
+  }
+  mock_data "google_storage_project_service_account" {
+    defaults = {
+      email_address = "service-123456789012@gs-project-accounts.iam.gserviceaccount.com"
+    }
+  }
 }
 
 variables {
