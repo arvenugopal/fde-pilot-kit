@@ -1,0 +1,55 @@
+# Which managed service fills each need, per cloud.
+# Service names change. Check each one against the provider's docs and
+# its region table before a design review. Read on 24 Dec 2026.
+# "singapore" is the region id for the Singapore region of that cloud.
+singapore:
+  aws: ap-southeast-1
+  gcp: asia-southeast1
+  azure: southeastasia
+  oracle: ap-singapore-1
+
+services:
+  aws:
+    identity: IAM Identity Center with the bank's identity provider
+    network: VPC with PrivateLink interface endpoints
+    model: Amazon Bedrock (check In-Region column for the model)
+    embeddings: Amazon Bedrock embedding model (check region table)
+    vector_store: Amazon OpenSearch Serverless or Aurora PostgreSQL pgvector
+    managed_rag: Amazon Bedrock Knowledge Bases
+    guardrails: Amazon Bedrock Guardrails
+    logging: AWS CloudTrail and Amazon CloudWatch Logs
+    keys: AWS KMS customer managed keys
+    secrets: AWS Secrets Manager
+  gcp:
+    identity: Cloud Identity or Workforce Identity Federation
+    network: VPC with Private Service Connect and VPC Service Controls
+    model: Gemini on Vertex AI, regional endpoint (not global)
+    embeddings: Vertex AI text embedding model, regional endpoint
+    vector_store: Vertex AI Vector Search or AlloyDB with pgvector
+    managed_rag: Vertex AI RAG Engine
+    guardrails: Model Armor
+    logging: Cloud Audit Logs and Cloud Logging
+    keys: Cloud KMS customer managed keys
+    secrets: Secret Manager
+  azure:
+    identity: Microsoft Entra ID
+    network: Virtual network with Private Endpoints
+    model: Azure OpenAI in Foundry, Standard (regional) deployment
+    embeddings: Azure OpenAI embedding model, Standard deployment
+    vector_store: Azure AI Search
+    managed_rag: Azure AI Search with Foundry agents
+    guardrails: Azure AI Content Safety and Prompt Shields
+    logging: Azure Monitor and Microsoft Entra audit logs
+    keys: Azure Key Vault customer managed keys
+    secrets: Azure Key Vault
+  oracle:
+    identity: OCI IAM identity domains
+    network: VCN with private endpoints and service gateway
+    model: Self-hosted open model on OCI GPU compute in-region
+    embeddings: In-database ONNX embedding model (Oracle AI Database)
+    vector_store: Oracle AI Vector Search in Autonomous AI Database
+    managed_rag: Not in-region; build retrieval in the database
+    guardrails: Own checks in the app (OCI guardrails not offered there)
+    logging: OCI Audit and OCI Logging
+    keys: OCI Vault customer managed keys
+    secrets: OCI Vault secrets

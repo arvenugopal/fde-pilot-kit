@@ -1,0 +1,12 @@
+# Golden questions for the policy assistant (invented). Each must come
+# back with this source id. "none" means the app must say not found.
+- question: How many days of annual leave do I get?
+  source: HR-01
+- question: Who do I tell when I am sick?
+  source: HR-02
+- question: Can I work remote on Fridays?
+  source: HR-03
+- question: How long do I have to submit an expense?
+  source: FIN-07
+- question: What is on the canteen menu today?
+  source: none

@@ -1,0 +1,10 @@
+95% per step, 5 steps: 77%
+95% per step, 10 steps: 60%
+95% per step, 20 steps: 36%
+99% per step, 10 steps: 90%
+95%, check, one retry, 10 steps: 97.5%
+input tokens, 10 steps: 97,500, 20 steps: 345,000, factor 3.5
+history at the last of 10 calls: 16,500
+tool text is 69% of the 10-step input
+integrations, 4 apps and 6 systems: 24 or 10
+multi-agent vs one agent, tokens: 3.75x

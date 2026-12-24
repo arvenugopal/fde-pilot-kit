@@ -1,0 +1,6 @@
+task                    passed   pass@3   pass^3
+track an order            5/5     100%     100%
+return in time            5/5     100%     100%
+refund, two items         4/5     100%      40%
+angry, no order id        2/5      90%       0%
+mean                       80%      98%      60%

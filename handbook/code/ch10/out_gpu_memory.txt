@@ -1,0 +1,4 @@
+70 billion parameters     weights  KV cache     sum  80 GB GPUs
+16 bits per weight         140 GB     84 GB  224 GB           4
+8 bits per weight           70 GB     84 GB  154 GB           3
+4 bits per weight           35 GB     84 GB  119 GB           2

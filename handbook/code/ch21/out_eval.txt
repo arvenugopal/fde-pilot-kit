@@ -1,0 +1,4 @@
+old: 89% (facts 83%, not found 100%)
+new: 67% (facts 100%, not found 0%)
+worse than before: ['unknown']
+release: no

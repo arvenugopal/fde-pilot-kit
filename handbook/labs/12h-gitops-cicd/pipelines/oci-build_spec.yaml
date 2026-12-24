@@ -1,0 +1,52 @@
+# OCI DevOps build spec for the policy assistant (build pipeline stage
+# "Managed Build"). The next stage, "Deliver Artifacts", pushes the
+# image named in outputArtifacts to OCI Container Registry, and a
+# deployment pipeline rolls it out to OKE. Names are examples (invented).
+version: 0.1
+component: build
+timeoutInSeconds: 1800
+shell: bash
+failImmediatelyOnError: true
+
+env:
+  variables:
+    APP_DIR: handbook/labs/12f-containers
+    TRIVY: aquasec/trivy:0.58.0
+  exportedVariables:
+    - IMAGE_TAG
+
+steps:
+  # [region checks]
+  - type: Command
+    name: Install tools
+    command: pip install -r handbook/requirements.txt ruff
+  - type: Command
+    name: Lint
+    command: ruff check ${APP_DIR}/app
+  - type: Command
+    name: Unit tests
+    command: LAB=solution python3 -m pytest ${APP_DIR}
+  - type: Command
+    name: Eval gate
+    command: |
+      python3 handbook/labs/12h-gitops-cicd/eval_gate.py \
+        --min-pass-rate 0.9
+  # [end checks]
+  # [region image]
+  - type: Command
+    name: Build image
+    command: |
+      IMAGE_TAG=$(git rev-parse --short=7 HEAD)
+      docker build -t policy-assistant:${IMAGE_TAG} ${APP_DIR}
+  - type: Command
+    name: Scan image
+    command: |
+      docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+        ${TRIVY} image --severity HIGH,CRITICAL --ignore-unfixed \
+        --exit-code 1 policy-assistant:${IMAGE_TAG}
+  # [end image]
+
+outputArtifacts:
+  - name: policy_assistant_image
+    type: DOCKER_IMAGE
+    location: policy-assistant:${IMAGE_TAG}

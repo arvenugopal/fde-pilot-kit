@@ -1,0 +1,14 @@
+  24  duplicate rows
+   6  hours not in the file
+   2  empty readings
+   0  used > capacity
+
+region  mean_%  peak_now_%  points_per_day  hours_over_limit  days_to_limit
+  ap-1    44.9        94.4            0.01                56            0.0
+  eu-1    58.3        76.8            0.58                 0           23.0
+  us-1    82.5        85.9            0.00                 0            inf
+
+Hours of the day over 90%:
+region  at  days
+  ap-1   2    28
+  ap-1   3    28

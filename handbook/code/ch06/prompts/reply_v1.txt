@@ -1,0 +1,2 @@
+Write a friendly answer to this customer: {{mail}}
+Order: {{order}} Policy: {{policy}}

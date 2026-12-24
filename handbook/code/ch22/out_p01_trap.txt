@@ -1,0 +1,6 @@
+user_id  transactions
+-------  ------------
+7        2
+8        2
+9        2
+NULL     2

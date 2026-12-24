@@ -1,0 +1,5 @@
+one token:                          327.7 KB
+  8,000 tokens x  1 requests:         2.6 GB
+  8,000 tokens x 32 requests:        83.9 GB
+100,000 tokens x  1 requests:        32.8 GB
+  8,000 tokens, 64 key-value heads:  21.0 GB

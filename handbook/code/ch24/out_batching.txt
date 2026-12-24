@@ -1,0 +1,5 @@
+2,000 answers, mean 295 tokens, 32 slots
+
+batching      steps   slots in use
+static       73,454           25%
+continuous   19,004           97%

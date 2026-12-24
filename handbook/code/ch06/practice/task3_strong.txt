@@ -1,0 +1,23 @@
+Rewrite the internal note in <note> as a message to customers of
+an online shop. They are not technical. Some lost time or missed
+an offer, so they want to know: what happened, does it affect me,
+is it over?
+
+Rules:
+1. At most 60 words, in plain English, no headline.
+2. First sentence: what customers could not do, and when.
+3. Keep every date, time and number exactly as in the note. Keep
+   "about" if the note says that a number is not exact.
+4. Say if payment data was affected.
+5. Leave out the technical cause and the names of other companies.
+   Customers cannot use them, and they sound like blame.
+6. Do not promise anything about the future.
+7. Say sorry once, in the last sentence.
+8. Do not add a fact that is not in the note. No discount, no
+   reason, no contact address.
+
+<note>
+{{input}}
+</note>
+
+Before you answer, check each rule. Return only the message.

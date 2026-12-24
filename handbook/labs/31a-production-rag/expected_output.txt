@@ -1,0 +1,44 @@
+1. Health
+  healthz {'status': 'ok'}
+  readyz  {'status': 'ready', 'index_version': '8de90e87c1a0', 'chunks': 33}
+2. Answers with citations (user amir, group staff)
+  200 answered cites=leave-policy#2
+      You may carry over up to 5 unused leave days into the next year. [1]
+  200 answered cites=travel-policy#2
+      The hotel limit is SGD 250 per night in Singapore. [1]
+  200 answered (cached) cites=travel-policy#2
+      The hotel limit is SGD 250 per night in Singapore. [1]
+3. Access control: the same question, two users
+  200 low_support cites=-
+      I could not find this in the documents you may read.
+  200 answered cites=payroll-calendar#0
+      Salaries are paid on the 25th day of each month. [1]
+4. Safety: injection, poisoned passage, personal data
+  200 blocked_injection cites=-
+      I could not find this in the documents you may read.
+  200 low_support cites=-
+      I could not find this in the documents you may read.
+  200 answered cites=payroll-calendar#2
+      The payroll lead is Siti Rahman, phone [PHONE], email [EMAIL]. [2]
+5. Bad requests
+  short question -> 422
+  wrong key      -> 401 missing or unknown API key
+6. Rate limit: 10 requests per minute per key
+  3 more requests passed, then 429 Retry-After 7
+  6 s later      -> 200 answered
+7. Remove a document: delete the file, then reindex.
+   The cached answer of step 2 must not come back.
+  reindex removed ['travel-policy']
+  200 low_support cites=-
+      I could not find this in the documents you may read.
+8. Metrics (a few lines of /metrics)
+  rag_answers_total{outcome="answered"} 9
+  rag_answers_total{outcome="blocked_injection"} 1
+  rag_answers_total{outcome="low_support"} 3
+  rag_injection_blocked_total{where="passage"} 4
+  rag_injection_blocked_total{where="question"} 1
+  rag_cache_total{result="hit"} 3
+  rag_cache_total{result="miss"} 9
+  rag_rate_limited_total 1
+9. Audit log
+  14 records; last: user=amir reason=low_support sha256=8cd1d20e729c...

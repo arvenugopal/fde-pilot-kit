@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Carla Stein
+Address: Mauergasse 2, 90001 Auenbruck
+Phone: 0911 555 0131
+Email: carla.stein@example.org
+
+Event: Open Rehearsal
+Place: Castle Yard
+First day: 29 May 2027
+Last day: 29 May 2027
+Expected visitors: 150-450
+Amplified sound: no
+Open fire: no

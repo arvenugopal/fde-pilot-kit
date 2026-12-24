@@ -1,0 +1,77 @@
+# Google Cloud Build config for the policy assistant.
+# A trigger on the main branch runs it. Cloud Deploy then rolls the
+# release out to the GKE targets. Project, region and key are examples
+# (invented). Runs as a user-managed service account, not with keys.
+# SHORT_SHA is filled in when a trigger starts the build. Cloud Deploy
+# also needs a delivery pipeline and a skaffold.yaml (see the chapter).
+substitutions:
+  _REGION: asia-southeast1
+  _IMAGE: asia-southeast1-docker.pkg.dev/${PROJECT_ID}/apps/policy-assistant
+  _KMS_KEY: >-
+    gcpkms://projects/${PROJECT_ID}/locations/asia-southeast1/keyRings/ci/cryptoKeys/cosign/versions/1
+options:
+  logging: CLOUD_LOGGING_ONLY
+  dynamicSubstitutions: true
+serviceAccount: projects/${PROJECT_ID}/serviceAccounts/ci-build@${PROJECT_ID}.iam.gserviceaccount.com
+
+steps:
+  # [region checks]
+  - id: lint
+    name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - pip install -q ruff && ruff check handbook/labs/12f-containers/app
+  - id: unit-tests
+    name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - >-
+        pip install -q -r handbook/requirements.txt &&
+        LAB=solution python3 -m pytest handbook/labs/12f-containers
+  - id: eval-gate
+    name: python:3.12-slim
+    entrypoint: bash
+    args:
+      - -c
+      - >-
+        pip install -q -r handbook/requirements.txt &&
+        python3 handbook/labs/12h-gitops-cicd/eval_gate.py
+        --min-pass-rate 0.9
+  # [end checks]
+  # [region image]
+  - id: build
+    name: gcr.io/cloud-builders/docker
+    args: ["build", "-t", "${_IMAGE}:${SHORT_SHA}",
+           "handbook/labs/12f-containers"]
+  - id: scan
+    name: aquasec/trivy:0.58.0
+    args: ["image", "--severity", "HIGH,CRITICAL", "--ignore-unfixed",
+           "--exit-code", "1", "${_IMAGE}:${SHORT_SHA}"]
+  - id: push
+    name: gcr.io/cloud-builders/docker
+    args: ["push", "${_IMAGE}:${SHORT_SHA}"]
+  - id: sign
+    name: gcr.io/cloud-builders/docker
+    entrypoint: bash
+    args:
+      - -c
+      - >-
+        REF=$$(docker inspect --format '{{index .RepoDigests 0}}'
+        ${_IMAGE}:${SHORT_SHA}) && echo $$REF > /workspace/ref.txt &&
+        docker run --rm --network=cloudbuild
+        gcr.io/projectsigstore/cosign:v2.4.1
+        sign --yes --key ${_KMS_KEY} $$REF
+  # [end image]
+  # [region deploy]
+  - id: deploy
+    name: gcr.io/google.com/cloudsdktool/cloud-sdk:slim
+    entrypoint: bash
+    args:
+      - -c
+      - >-
+        gcloud deploy releases create rel-${SHORT_SHA}
+        --delivery-pipeline=policy-assistant --region=${_REGION}
+        --images=policy-assistant=$$(cat /workspace/ref.txt)
+  # [end deploy]

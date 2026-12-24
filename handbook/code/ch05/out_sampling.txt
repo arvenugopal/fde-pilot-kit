@@ -1,0 +1,7 @@
+                     broken     loud      hot   purple
+score                   4.0      3.0      2.0      0.0
+temperature 0.0      100.0%     0.0%     0.0%     0.0%
+temperature 0.5       86.7%    11.7%     1.6%     0.0%
+temperature 1.0       65.7%    24.2%     8.9%     1.2%
+temperature 2.0       47.4%    28.7%    17.4%     6.4%
+T 1.0, top-p 0.9      66.5%    24.5%     9.0%     0.0%

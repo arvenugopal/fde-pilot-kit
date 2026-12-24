@@ -1,0 +1,3 @@
+user_id  paid_transactions
+-------  -----------------
+7        2

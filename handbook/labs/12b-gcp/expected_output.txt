@@ -1,0 +1,8 @@
+Example monthly cost, 3k input tokens: 744.00
+40 whole-contract requests, 250k each: 605.76
+CMEK key:
+  projects/sgbank-dev/locations/asia-southeast1/keyRings/kb/cryptoKeys/docs
+3 finding(s):
+  [basic-role-editor] roles/editor: basic role: far too broad
+  [app-sa-ai-admin] roles/aiplatform.admin: app needs aiplatform.user only
+  [public-allusers] roles/run.invoker: anyone on the internet

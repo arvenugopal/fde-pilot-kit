@@ -1,0 +1,16 @@
+thread test without the lock, failed runs in 8 series of 20: [5, 15, 15, 16, 3, 9, 12, 9] passed: 76 of 160
+sliding log: 800.0 MB raw numbers
+token bucket: 16.0 MB raw numbers
+most in any 1 s: 30  in any 60 s: 620
+delivery: 1800 1500 1800 1350 -450
+3 min at 33 cents, 150%: 148.5
+bytes: 4 5 4
+grid 500 x 500: 250000 cells, last day 998
+trace, n = 2:
+  sample 10 ['A', 'B'] present {'A': 1, 'A/B': 1} missing {'A/C': 1} events []
+  sample 20 ['A', 'C'] present {'A': 2, 'A/C': 1} missing {'A/B': 1} events [(10, 'start', 'A')]
+  sample 30 ['A', 'C'] present {'A': 3, 'A/C': 2} missing {'A/B': 2} events [(20, 'start', 'C')]
+  sample 40 [] present {} missing {'A': 1, 'A/B': 3, 'A/C': 1} events []
+  sample 50 [] present {} missing {'A': 2, 'A/B': 4, 'A/C': 2} events [(40, 'end', 'C'), (40, 'end', 'A')]
+units of a full bucket Limit(20, 10): 20000000000
+exact numbers in Lua up to 2**53 = 9007199254740992 so capacity * period_s below 9007199254

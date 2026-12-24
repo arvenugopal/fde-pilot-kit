@@ -1,0 +1,6 @@
+tests/
+exercises/
+__pycache__/
+*.pyc
+artifacts/checkpoints/
+artifacts/experiments/

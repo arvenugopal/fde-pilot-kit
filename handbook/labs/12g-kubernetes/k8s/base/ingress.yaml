@@ -1,0 +1,22 @@
+# Needs an ingress controller in the cluster. Set ingressClassName to
+# your controller's class. The ingress-nginx project ended its
+# maintenance in March 2026, so pick a maintained controller or use the
+# Gateway API (see the chapter).
+apiVersion: networking.k8s.io/v1
+kind: Ingress
+metadata:
+  name: policy-assistant
+  namespace: policy-assistant
+spec:
+  ingressClassName: example-lb
+  rules:
+    - host: policy.example.internal
+      http:
+        paths:
+          - path: /
+            pathType: Prefix
+            backend:
+              service:
+                name: policy-assistant
+                port:
+                  name: http

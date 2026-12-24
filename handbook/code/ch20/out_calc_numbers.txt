@@ -1,0 +1,14 @@
+bisect steps for 64 and 1000 commits: 6 10
+shrink: [('C2', 642, 'open'), ('C2', 642, 'waiting'), ('C2', 642, 'open')] calls: 94
+backoff limits: [0.5, 1.0, 2.0, 4.0] sum: 7.5 average with full jitter: 3.75
+three layers with 5 tries each: 125
+queue of 1000 messages with 2 KB: 2.0 MB
+in flight: 500 per second x 0.2 s = 100.0
+writes to find one bad message in 100: 15
+1,000 paths, 5 slots, 1 s each: 200.0 s
+crawler pages per second: 1 / 0.5 = 2.0 , 2 workers / 2 s = 1.0
+0.1 + 0.2 = 0.30000000000000004 ; round(2.675, 2) = 2.67
+three times 33.33 = 99.99
+Excel day 46023 = 2026-01-01
+100000 rows in 6.2 s, 4.0 MB
+peak memory 86 MB, 22 times the file, 100000 rows

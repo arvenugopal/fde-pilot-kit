@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Oskar Lindt
+Address: Parkallee 8, 90003 Auenbruck
+Phone: 0911 555 0108
+Email: oskar.lindt@example.org
+
+Event: Craft Days
+Place: Market Square
+First day: 11 June 2027
+Last day: 13 June 2027
+Expected visitors: 1,200
+Amplified sound: no
+Open fire: no

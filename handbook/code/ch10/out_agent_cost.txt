@@ -1,0 +1,11 @@
+input per run:    57,000 tokens
+  new:             5,800
+  repeated:       51,200
+output per run:    2,000 tokens
+
+US dollars per day       claude-sonnet-5-6      gpt-6.2-sol    gemini-helium
+no cache                            13,400           13,400           10,050
+cache, 100% hits                     3,962            3,962            2,754
+cache, 80% hits                      6,420            6,420            4,213
+batch, no cache                      6,700            6,700            5,025
+batch, cache, 100% hits              1,981            1,981            1,377

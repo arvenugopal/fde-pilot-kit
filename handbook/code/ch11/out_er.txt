@@ -1,0 +1,10 @@
+pairs compared: 7 of 30
+
+SAP        CRM    score  decision reason
+0000104711 ACC-1  1.00   auto     same VAT ID
+0000104800 ACC-2  0.74   review   name 0.90, same postal code
+0000104900 ACC-3  0.80   review   name 1.00, same postal code
+0000105000 ACC-4  0.78   review   name 0.64, same postal code, same domain
+0000104712 ACC-5  1.00   auto     name 1.00, same postal code, same domain
+no match  : ['ACC-6']
+automatic matches: precision 1.00, recall 0.50

@@ -1,0 +1,9 @@
+Example monthly token cost: 1,200.00
+Same bot with 600 input tokens: 624.00
+Model ARN:
+  arn:aws:bedrock:ap-southeast-1::foundation-model/anthropic.claude-sonnet-5
+loose policy: 3 finding(s)
+  [bedrock-star] statement 0: bedrock:* allows every Bedrock action
+  [resource-star] statement 0: Resource '*' allows every model
+  [no-source-vpce] statement 0: no aws:SourceVpce condition
+tight policy: 0 finding(s)

@@ -1,0 +1,16 @@
+attention        12.1 billion     17%
+feed_forward     56.4 billion     80%
+tables            2.1 billion      3%
+total            70.6 billion    100%
+image 1000x1000: 1296 tokens
+image 1000x1000, 1000 images at 2 USD per million: 2.59
+400 tokens: 8.58
+100 tokens: 2.58
+20 ms per token = 50.0 tokens per second
+decode limit 70 GB at 3350 GB/s: 47.9 tokens/s, 20.9 ms per token
+pairs 1,000: 500500  10,000: 50005000  factor 99.9
+active share of gpt-oss-120b: 0.044
+70 billion weights: 16 bit 140 GB, 8 bit 70 GB, 4 bit 35 GB
+0.99 per step, 20 steps: 0.818
+perplexity for loss 0.69: 1.99  exact for p = 0.5: 2.0
+1M tokens in words, new and old tokenizer: 555000 750000 ratio 1.35

@@ -1,0 +1,68 @@
+# [region deployment]
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: assistant
+spec:                       # no "replicas" here: the HPA sets the number
+  selector:
+    matchLabels: {app: assistant}
+  strategy:
+    rollingUpdate: {maxUnavailable: 0, maxSurge: 1}
+  template:
+    metadata:
+      labels: {app: assistant}
+    spec:
+      serviceAccountName: assistant        # its cloud identity, no keys
+      terminationGracePeriodSeconds: 60    # finish the running answers
+      containers:
+        - name: api
+          image: registry.customer.example/assistant:1.4.2
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: assistant-config}
+          startupProbe:                    # slow start is allowed
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 5
+            failureThreshold: 24
+          readinessProbe:                  # "send me traffic?"
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+          livenessProbe:                   # "restart me?"
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            failureThreshold: 6
+          resources:
+            requests: {cpu: 250m, memory: 512Mi}
+            limits: {memory: 512Mi}
+          securityContext:
+            runAsNonRoot: true
+            allowPrivilegeEscalation: false
+            capabilities: {drop: ["ALL"]}
+            seccompProfile: {type: RuntimeDefault}
+# [end deployment]
+---
+# [region service]
+apiVersion: v1
+kind: Service
+metadata:
+  name: assistant
+spec:
+  selector: {app: assistant}
+  ports:
+    - {port: 80, targetPort: http}
+---
+apiVersion: autoscaling/v2
+kind: HorizontalPodAutoscaler
+metadata:
+  name: assistant
+spec:
+  scaleTargetRef: {apiVersion: apps/v1, kind: Deployment, name: assistant}
+  minReplicas: 3
+  maxReplicas: 12
+  metrics:
+    - type: Resource
+      resource:
+        name: cpu
+        target: {type: Utilization, averageUtilization: 60}
+# [end service]

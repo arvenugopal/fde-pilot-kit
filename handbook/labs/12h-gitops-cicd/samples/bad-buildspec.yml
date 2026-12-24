@@ -1,0 +1,16 @@
+# A first-try pipeline with the classic mistakes (invented).
+version: 0.2
+env:
+  variables:
+    MODEL_API_KEY: sk-live-1234567890abcdefghij
+phases:
+  build:
+    commands:
+      - docker build -t policy-assistant:1 handbook/labs/12f-containers
+      - docker push policy-assistant:1
+      - trivy image policy-assistant:1
+      - kubectl apply -k handbook/labs/12g-kubernetes/k8s/base
+  post_build:
+    commands:
+      - python3 handbook/labs/12h-gitops-cicd/eval_gate.py
+      - docker login -u ci -p hunter2hunter2 registry.example.com

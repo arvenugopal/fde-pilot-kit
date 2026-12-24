@@ -1,0 +1,9 @@
+# Seed tickets (invented). requester is the user who opened the ticket.
+- {id: INC-10001, requester: amir, status: in progress, priority: high,
+   category: network, summary: VPN drops every 10 minutes}
+- {id: INC-10002, requester: amir, status: resolved, priority: low,
+   category: hardware, summary: Mouse does not work}
+- {id: INC-10003, requester: priya, status: waiting for user,
+   priority: medium, category: software, summary: Excel add-in missing}
+- {id: INC-10004, requester: wei, status: new, priority: medium,
+   category: access, summary: No access to the finance share}

@@ -1,0 +1,7 @@
+Model: FakeModel
+Q: How many days of annual leave do staff get?
+A: Staff get 14 days of paid annual leave.
+Q: When does the office open?
+A: The office opens at 8.30 in the morning.
+Q: Who won the football match?
+A: I don't know

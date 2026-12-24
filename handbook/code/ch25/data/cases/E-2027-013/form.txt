@@ -1,0 +1,14 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Lars Adler
+Address: Bergstrasse 11, 90003 Auenbruck
+Phone: 0911 555 0147
+Email: lars.adler@example.org
+
+Event: Bicycle Repair Day
+Place: Market Square
+First day: 5 June 2027
+Last day: 5 June 2027
+Expected visitors: 160
+Amplified sound: no
+Open fire: no
+Other wishes: We want to hang a banner across Bridge Street for two weeks.

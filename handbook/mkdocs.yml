@@ -1,0 +1,98 @@
+site_name: "FDE Handbook: Enhanced Community Edition"
+site_description: "Forward deployed engineering from the basics to production, on AWS, GCP, Azure and Oracle"
+site_author: "Venugopal A.R., building on the original by Lilyan Aldimashki"
+repo_url: https://github.com/arvenugopal/fde-pilot-kit
+copyright: "Original book by Lilyan Aldimashki. Enhanced edition by Venugopal A.R. Text CC BY-NC-SA 4.0, code MIT."
+docs_dir: site_docs
+site_dir: out/site
+theme:
+  name: material
+  features: [navigation.sections, navigation.footer, navigation.top, search.highlight, content.code.copy, toc.follow]
+  palette:
+    - scheme: default
+      primary: teal
+      toggle: {icon: material/weather-night, name: Dark mode}
+    - scheme: slate
+      primary: teal
+      toggle: {icon: material/weather-sunny, name: Light mode}
+markdown_extensions:
+  - admonition
+  - attr_list
+  - tables
+  - toc: {permalink: true}
+  - pymdownx.details
+  - pymdownx.highlight
+  - pymdownx.inlinehilite
+  - pymdownx.superfences:
+      custom_fences:
+        - name: mermaid
+          class: mermaid
+          format: !!python/name:pymdownx.superfences.fence_code_format
+nav:
+  - Home: index.md
+  - "1. The FDE job":
+      - "How to use this enhanced edition": 00-start-here.md
+      - "Set up your laptop for the labs": 00b-lab-setup.md
+      - "How to use this handbook": 01-how-to-use.md
+      - "What a forward deployed engineer does": 02-the-role.md
+      - "The skills companies ask for": 03-skills.md
+      - "How the interviews work": 04-interview-process.md
+      - "Discovery, scoping and business value": 15-discovery-scoping-value.md
+      - "Difficult customer conversations": 16-difficult-conversations.md
+      - "Industry basics": 17-industry-basics.md
+      - "Real customer projects": 18-real-projects.md
+  - "2. LLM core":
+      - "How language models work": 05-how-llms-work.md
+      - "Prompts, context and structured output": 06-prompts-context.md
+      - "Retrieval (RAG)": 07-rag.md
+      - "Agents, tools and MCP": 08-agents-tools-mcp.md
+      - "Evaluation": 09-evaluation.md
+      - "Model choice, fine-tuning, cost and speed": 10-model-choice-cost-speed.md
+      - "Fine-tuning with LoRA": 10a-lora.md
+      - "Quantization: run big models on small machines": 10b-quantization.md
+      - "Serving models with vLLM": 10c-serving-vllm.md
+      - "Red-teaming LLM apps": 10d-red-teaming.md
+  - "3. LLMOps":
+      - "Running AI in production": 14-running-ai-in-production.md
+      - "Tracing and observability for AI apps": 14a-tracing-observability.md
+      - "Cost, latency and model routing": 14b-cost-latency-routing.md
+      - "Guardrails and prompt versioning": 14c-guardrails-prompt-versioning.md
+  - "4. Four clouds: AWS, GCP, Azure and Oracle":
+      - "Cloud, networks and login": 12-cloud-networks-login.md
+      - "AWS track: Bedrock and SageMaker": 12a-aws.md
+      - "GCP track: Vertex AI": 12b-gcp.md
+      - "Azure track: Microsoft Foundry": 12c-azure.md
+      - "Oracle track: OCI Generative AI": 12d-oracle.md
+  - "5. DevOps":
+      - "Terraform from zero": 12e-terraform.md
+      - "Containers for AI apps": 12f-containers.md
+      - "Kubernetes on EKS, GKE, AKS and OKE": 12g-kubernetes.md
+      - "GitOps and native CI/CD on four clouds": 12h-gitops-cicd.md
+  - "6. Enterprise, security and Singapore rules":
+      - "Enterprise systems and data": 11-enterprise-systems.md
+      - "Security, privacy and law": 13-security-privacy-law.md
+      - "Singapore and Malaysia rules for AI projects: PDPA, MAS and more": 13a-singapore-pdpa-mas.md
+  - "7. The interview rounds, with solutions":
+      - "Coding round: build in stages": 19-coding-stages.md
+      - "Algorithm round": 19b-algorithm-round.md
+      - "Coding round: messy data, APIs and bugs": 20-coding-practical.md
+      - "AI coding round": 21-ai-coding-round.md
+      - "SQL and data round": 22-sql-data-round.md
+      - "Decomposition cases": 23-decomposition-cases.md
+      - "System design cases": 24-system-design-cases.md
+      - "System design on four clouds": 24a-cloud-system-design.md
+      - "The take-home project": 25-take-home.md
+      - "Project, behavioural and values rounds": 26-project-behaviour-values.md
+      - "Company guides": 27-company-guides.md
+      - "Question bank": 28-question-bank.md
+      - "Mock interviews": 29-mock-interviews.md
+  - "8. Capstone":
+      - "Capstone: a policy assistant for a Singapore bank": 30a-capstone-singapore-bank.md
+  - "9. Production AI tracks":
+      - "Track 1: Production RAG service": 31a-production-rag.md
+      - "Track 2: Production agents and MCP": 31b-production-agents-mcp.md
+      - "Track 3: Fine-tune and serve your own model": 31c-finetune-and-serve.md
+      - "Track 4: An LLMOps platform": 31d-llmops-platform.md
+  - "Appendices":
+      - "Cheat sheets for the last days": A-cheat-sheets.md
+      - "Glossary": B-glossary.md

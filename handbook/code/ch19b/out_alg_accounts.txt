@@ -1,0 +1,4 @@
+A1: nothing known                     groups: {A1}
+A2: nothing known                     groups: {A1} {A2}
+A3: tel:111 (A1), mail:kern (A2)      groups: {A1,A2,A3}
+A4: nothing known                     groups: {A1,A2,A3} {A4}

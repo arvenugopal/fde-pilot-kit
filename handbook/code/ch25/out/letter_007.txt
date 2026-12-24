@@ -1,0 +1,49 @@
+DRAFT. Not sent. No decision was made.
+
+Proposed next step: ASK. Ask the applicant first.
+
+CHECKS
+  ASK   S9  Market Square is booked for Spring Market
+  ok    S1  arrived 103 days before
+  ok    S2  all documents are here
+  ok    S3  200 of 1500 visitors
+  ok    S4  no amplified sound
+  ok    S5  no stewards needed
+  ok    S6  cover and dates are fine
+  ok    S7  no open fire
+  NOT CHECKED BY CODE: S8 Exceptions; S10 Decision; S11 Cleaning; S12 Food
+                       and drink
+
+DOCUMENTS: form = application; insurance = insurance; plan = site plan
+
+REASONS (written by the model, quotes checked)
+  S9: Market Square is booked for Spring Market.
+      "Only one event can use a place on the same day."
+
+FACTS AND WHERE THEY COME FROM
+  event = Old Car Show <- form: "Event: Old Car Show"
+  place = Market Square <- form: "Place: Market Square"
+  first_day = 2027-05-16 <- form: "First day: 16 May 2027"
+  last_day = 2027-05-16 <- form: "Last day: 16 May 2027"
+  visitors = 200 <- form: "Expected visitors: 200"
+  sound = no <- form: "Amplified sound: no"
+  fire = no <- form: "Open fire: no"
+  insurance_cover = 3000000 <- insurance: "Cover: 3 million euros."
+  insurance_from = 2027-05-01 <- insurance: "Valid from 1 May 2027 to 31 May
+  2027."
+  insurance_until = 2027-05-31 <- insurance: "Valid from 1 May 2027 to 31
+  May 2027."
+
+============================================================================
+DRAFT. Not sent. No decision was made.
+
+Case E-2027-007: Old Car Show
+Dear Sam Becker,
+
+we cannot decide yet. We need this from you:
+
+- Please change this (S9): Market Square is booked for Spring Market.
+- Market Square is free on 2027-05-23. Is this day good for you?
+
+City of Auenbruck, Events Office
+Officer: ______________________

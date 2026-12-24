@@ -1,0 +1,5 @@
+customer_id  orders  returned  return_pct  small_sample
+-----------  ------  --------  ----------  ------------
+1            10      4         40.0        no
+5            5       2         40.0        no
+3            1       1         100.0       yes

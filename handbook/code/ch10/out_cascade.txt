@@ -1,0 +1,6 @@
+per 100,000 requests             dollars  wrong  saved per extra mistake
+large model only                   1,100  4,000
+cascade                              288  4,180                     4.51
+cascade, bad on false alarms         288  4,780                     1.04
+sent to the large model: 17.8%
+large model wrong on easy cases: 3.2%

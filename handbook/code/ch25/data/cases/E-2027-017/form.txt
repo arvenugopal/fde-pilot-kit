@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Mika Thalberg
+Address: Uferstrasse 19, 90002 Auenbruck
+Phone: 0911 555 0194
+Email: mika.thalberg@example.org
+
+Event: Sunrise Dance
+Place: River Park
+First day: 5 June 2027
+Last day: 5 June 2027
+Expected visitors: 190
+Amplified sound: yes, from 18:00 until 06:30
+Open fire: no

@@ -1,0 +1,15 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: ticket-tagger
+  labels: {app: ticket-tagger}
+data:
+  TICKET_MAX_INPUT_CHARS: "2000"
+  TICKET_TIMEOUT_S: "2.0"
+  TICKET_LOG_LEVEL: "INFO"
+  # The registry lives in its own ConfigMap, so a rollback is a
+  # config change. Make it with:
+  # kubectl create configmap ticket-registry \
+  #   --from-file=registry.json=artifacts/registry.json
+  TICKET_REGISTRY: "/etc/ticket/registry.json"
+  TICKET_MODEL_ROOT: "/app/artifacts"

@@ -1,0 +1,9 @@
+Dockerfile: 0 finding(s)
+bad.Dockerfile: 7 finding(s)
+  DF006 line 0: no HEALTHCHECK instruction
+  DF001 line 2: base image 'python:latest' is not pinned to a version
+  DF002 line 2: no USER: the container runs as root
+  DF004 line 3: ENV OPENAI_API_KEY looks like a secret, use a secret mount
+  DF004 line 4: ARG HF_TOKEN looks like a secret, use a secret mount
+  DF005 line 5: apt install without rm -rf /var/lib/apt/lists/*
+  DF003 line 6: ADD downloads a URL; use COPY or a checked download

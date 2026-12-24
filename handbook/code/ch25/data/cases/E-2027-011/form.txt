@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Emil Hartung
+Address: Feldweg 2, 90004 Auenbruck
+Phone: 0911 555 0173
+Email: emil.hartung@example.org
+
+Event: Midsummer Fire
+Place: River Park
+First day: 20 June 2027
+Last day: 20 June 2027
+Expected visitors: 150
+Amplified sound: no
+Open fire: yes, one wood fire

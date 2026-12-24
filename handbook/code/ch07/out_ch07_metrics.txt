@@ -1,0 +1,10 @@
+results in order : c4 c1 c9 c2 c7
+good chunks      : c1 (very good), c2, c3 (good)
+recall@3         : 0.33
+recall@5         : 0.67
+reciprocal rank  : 0.50
+nDCG@5           : 0.54
+after reranking  : c1 c2 c4 c9 c7
+recall@5         : 0.67
+reciprocal rank  : 1.00
+nDCG@5           : 0.84

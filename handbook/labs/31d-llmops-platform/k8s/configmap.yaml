@@ -1,0 +1,13 @@
+# The gateway.yaml from service/ goes into a ConfigMap. Make it with:
+# kubectl create configmap llm-gateway-routes \
+#   --from-file=gateway.yaml=service/gateway.yaml
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: llm-gateway
+  labels: {app: llm-gateway}
+data:
+  GATEWAY_CONFIG: "/etc/gateway/gateway.yaml"
+  GATEWAY_LOG_LEVEL: "INFO"
+  GATEWAY_LOG_PROMPTS: "false"
+  GATEWAY_MAX_BODY_CHARS: "20000"

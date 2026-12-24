@@ -1,0 +1,11 @@
+Time value saved, everybody uses it        286,875 EUR
+Cost of extra errors                       -25,500 EUR
+Left when 80% of drafts are used           209,100 EUR
+Running cost                               -48,000 EUR
+Net result per year                        161,100 EUR
+Build cost, one time                      -150,000 EUR
+Payback, counted from full use               11 months
+Payback, counted from project start          16 months
+Result 12 months after start               -50,862 EUR
+Result 36 months after start               271,338 EUR
+ROI 36 months after start                          98%

@@ -1,0 +1,11 @@
+today: 1500 ms
+target: 95 ms
+cache hits  0%: average    1500 ms, p95   1500 ms
+cache hits 60%: average     612 ms, p95   1500 ms
+cache hits 90%: average     168 ms, p95   1500 ms
+cache hits 94%: average     109 ms, p95   1500 ms
+cache hits 95%: average      94 ms, p95     20 ms
+cache hits 96%: average      79 ms, p95     20 ms
+tokens in 100 ms at 200 tokens per second: 20.0
+agent run: 31 s, writing 25 s
+sum of p95 271, p95 of the sum 186, ratio 0.68

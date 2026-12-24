@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Olga Brehm
+Address: Kastanienweg 7, 90003 Auenbruck
+Phone: 0911 555 0112
+Email: olga.brehm@example.org
+
+Event: Poetry with Microphone
+Place: Castle Yard
+First day: 19 June 2027
+Last day: 19 June 2027
+Expected visitors: 80
+Amplified sound: yes, until 21:30
+Open fire: no

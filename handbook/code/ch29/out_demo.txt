@@ -1,0 +1,9 @@
+start             'No refund after 30 days.'
+risk 0:9          'No refund' ['risk']
+                  ' after 30 days.'
+bold 3:15         'No ' ['risk']
+                  'refund' ['bold', 'risk']
+                  ' after' ['bold']
+                  ' 30 days.'
+undo              'No refund' ['risk']
+                  ' after 30 days.'

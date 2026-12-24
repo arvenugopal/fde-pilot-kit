@@ -1,0 +1,13 @@
+Input                     Worse  Net/year    Payback    Better  Net/year
+------------------------------------------------------------------------
+Review minutes                2    84,600  26 months       0.5   199,350
+Coverage                    60%    99,600  23 months       95%   185,700
+Adoption                    50%    82,688  26 months       95%   200,306
+Hourly cost (EUR)            32    94,800  24 months        55   212,100
+Errors after review        3.0%    79,500  27 months      0.5%   181,500
+Cost per error (EUR)        100   130,500  18 months        20   171,300
+Messages per day            450   108,825  21 months       750   213,375
+Build cost (EUR)        225,000   161,100  21 months   120,000   161,100
+2 min AND 50% use                  34,875  56 months
+At the Go limits                   83,644  26 months
+Base case                         161,100  16 months

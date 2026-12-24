@@ -1,0 +1,11 @@
+$ python netcheck.py 127.0.0.1 46289
+dns  ok      127.0.0.1 (private)
+tcp  ok      port 46289 is open
+tls  FAILED  unable to get local issuer certificate
+             signed by CN=Example Corp Proxy CA
+
+$ python netcheck.py 127.0.0.1 46289 company-ca.pem
+dns  ok      127.0.0.1 (private)
+tcp  ok      port 46289 is open
+tls  ok      TLSv1.3
+http ok      status 404

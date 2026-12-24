@@ -1,0 +1,28 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: kelapa-rag
+  labels: {app: kelapa-rag}
+spec:
+  selector: {app: kelapa-rag}
+  ports:
+    - {name: http, port: 80, targetPort: http}
+---
+# Only pods with the label role=rag-client may call the service.
+# /metrics has no API key, so this policy also protects it.
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: kelapa-rag-ingress
+spec:
+  podSelector:
+    matchLabels: {app: kelapa-rag}
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels: {role: rag-client}
+        - namespaceSelector:
+            matchLabels: {kubernetes.io/metadata.name: monitoring}
+      ports:
+        - {port: 8080}

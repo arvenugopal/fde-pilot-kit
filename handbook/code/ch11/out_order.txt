@@ -1,0 +1,14 @@
+found: true
+order_no: "0004500123"
+customer_id: "C-1"
+net_value: "12500.00 EUR"
+requested_date: "2026-12-18"
+block_reason: null
+shipments:
+    {"id": "S-1", "status": "delivered", "eta": null}
+    {"id": "S-2", "status": "in_transit", "eta": "2026-12-24"}
+open_cases:
+    {"id": "CS-9", "subject": "Second box missing"}
+age_minutes: {"sap": 12, "postgres": 1, "crm": 95}
+warnings:
+    "crm data is old (age: 95 min)"

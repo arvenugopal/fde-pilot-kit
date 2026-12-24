@@ -1,0 +1,6 @@
+ok      0  order without customer
+warn    1  customer not in the key table
+ok      0  shipment without order
+ok      0  negative order value
+ok      0  table is empty (did the load run?)
+load may go live: True

@@ -1,0 +1,17 @@
+azure-pipelines.yml: 0 finding(s)
+  lint > test > eval > build > scan > push > sign > deploy > smoke > rollback
+buildspec.yml: 0 finding(s)
+  lint > test > eval > build > scan > push > sign > deploy > rollback > smoke
+cloudbuild.yaml: 0 finding(s)
+  lint > test > eval > build > scan > push > sign > deploy
+github-actions.yml: 0 finding(s)
+  lint > test > eval > build > scan > push > sign > deploy
+oci-build_spec.yaml: 0 finding(s)
+  lint > test > eval > build > scan
+bad-buildspec.yml: 5 finding(s)
+  build > push > scan > deploy > eval
+  P001 deploy 'kubectl apply -k' runs before any eval
+  P002 push 'docker push policy-assistant:1' runs before any scan
+  P003 deploy 'kubectl apply -k' runs before any sign
+  P004 env: MODEL_API_KEY has a literal value
+  P004 docker login -u: looks like a real secret

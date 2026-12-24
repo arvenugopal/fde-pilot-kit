@@ -1,0 +1,7 @@
+Does it start?                returns Is the screen dark? (passes it up)
+  yes: Is the screen dark?    returns Is the screen dark? (one on each side)
+    yes: Change the battery   returns Change the battery (one of the two)
+    no: Update the app        returns Update the app (one of the two)
+  no: Is the cable in?        returns None (nothing here)
+    yes: Send it back         returns None (nothing here)
+    no: Plug it in            returns None (nothing here)

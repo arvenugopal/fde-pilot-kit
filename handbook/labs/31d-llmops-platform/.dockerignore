@@ -1,0 +1,4 @@
+tests/
+exercises/
+__pycache__/
+*.pyc

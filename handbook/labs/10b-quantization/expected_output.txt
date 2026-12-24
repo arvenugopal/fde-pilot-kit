@@ -1,0 +1,11 @@
+Weights: (256, 256), std 0.0207, max |w| 0.50
+method                  mean abs error  output error
+int8 per-tensor               0.000988         5.53%
+int4 per-tensor               0.014762        85.90%
+int4 groups of 64             0.001936        12.98%
+int4 groups of 32             0.001690        10.84%
+Same size, no outliers: int4 per-tensor output error 19.82%
+Skewed [-0.1, 0.9] 8-bit: absmax 0.001781, zero-point 0.000970 (zero=25)
+Memory for weights x 1.2 overhead (GB)
+  8B: 16-bit 19.2, 8-bit 9.6, 4-bit 4.8
+  70B: 16-bit 168.0, 8-bit 84.0, 4-bit 42.0

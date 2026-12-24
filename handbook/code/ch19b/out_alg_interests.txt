@@ -1,0 +1,4 @@
+chess  -> Ana, Dua        count: Dua=1
+jazz   -> Ana, Ben, Cem   count: Ben=1 Cem=1 Dua=1
+ml     -> Ana, Ben, Dua   count: Ben=2 Cem=1 Dua=2
+Ben is already known. Result: [('Dua', 2), ('Cem', 1)]

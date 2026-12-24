@@ -1,0 +1,9 @@
+model  step 1: tool calls: 2
+  tool ok    get_order {'order_id': 'A-1001'}
+  tool ERROR get_order {'order_id': '1002'}
+         Error: No order '1002'. An order id looks like 'A-1001'.
+model  step 2: tool calls: 1
+  tool ok    get_order {'order_id': 'A-1002'}
+model  step 3: answer
+status: done, cost: $0.015
+answer: A-1001 arrives on 28 December. A-1002 waits for stock.

@@ -1,0 +1,3 @@
+{"is_invoice": true, "invoice_number": "RE-2026-0417",
+ "invoice_date": "2026-04-03", "net": 1141.00, "vat": 216.79,
+ "gross": 1357.79, "currency": "EUR"}

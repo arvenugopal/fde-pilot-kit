@@ -1,0 +1,10 @@
+Demo on a pretend laptop (add --real to check yours)
+tool       needed    status   path
+python     required  found    /usr/bin/python3
+git        required  found    /usr/bin/git
+pip        required  found    /usr/bin/pip3
+ollama     optional  MISSING  -
+terraform  optional  MISSING  -
+docker     optional  MISSING  -
+kubectl    optional  MISSING  -
+Result: ready for the labs

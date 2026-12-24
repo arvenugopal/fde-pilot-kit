@@ -1,0 +1,2 @@
+Is this answer correct? Give a score from 1 to 10.
+{{input}}

@@ -1,0 +1,31 @@
+# OKE overlay. Region key, namespace and OCIDs are examples (invented).
+#
+# OKE workload identity (enhanced clusters only) needs no annotation.
+# An IAM policy names the cluster, namespace and service account:
+#   Allow any-user to read objects in compartment pilot
+#   where all { request.principal.type = 'workload',
+#     request.principal.namespace = 'policy-assistant',
+#     request.principal.service_account = 'policy-assistant',
+#     request.principal.cluster_id = 'ocid1.cluster.oc1..example' }
+# The pod needs its service account token, so this overlay mounts it.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: policy-assistant
+    newName: fra.ocir.io/pilottenancy/policy-assistant
+    newTag: "0.1.0"
+patches:
+  - target:
+      kind: Deployment
+      name: policy-assistant
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: policy-assistant
+      spec:
+        template:
+          spec:
+            automountServiceAccountToken: true

@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Viktor Sand
+Address: Hafenstrasse 3, 90002 Auenbruck
+Phone: 0911 555 0127
+Email: viktor.sand@example.org
+
+Event: Beach Party
+Place: River Park
+First day: 24 June 2027
+Last day: 24 June 2027
+Expected visitors: 700
+Amplified sound: yes, until 23:30
+Open fire: no

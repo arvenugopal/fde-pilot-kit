@@ -1,0 +1,4 @@
+Due to a failure of the DB cluster after a bad config push by
+our partner HostPlus, checkout was down on 14 March from 08:10
+to 09:45. Approx. 1,300 customers were affected. No payment data
+was lost. We rolled back and it will never happen again.

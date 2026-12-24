@@ -1,0 +1,105 @@
+== Lab 1: dataset ==
+raw rows 252, duplicates removed 39, kept 213
+pii masked: ACCOUNT=15, CARD=21, EMAIL=14, PHONE=15
+sizes: {'train': 147, 'val': 31, 'test': 35} leaks: 0
+test categories: {'access': 2, 'card_lost': 6, 'fee_dispute': 4, 'fraud': 7,
+    'loan': 7, 'transfer': 9}
+matches shipped data/: yes
+before scrub: I forgot my password for the mobile app. This is urgent!
+    Account number 123-456789-0.
+after scrub:  I forgot my password for the mobile app. This is urgent!
+    Account number [ACCOUNT].
+wrote artifacts/data/dataset_card.md
+
+== Lab 2: baselines on the test split ==
+model           json_valid category_ma priority_ex product_exa all_fields_
+rules                1.000       0.804       0.514       1.000       0.457
+prompt-only          0.943       0.800       0.400       0.943       0.343
+gate rules: FAIL
+    category_macro_f1 0.804 < 0.90
+    priority_exact 0.514 < 0.85
+gate prompt-only: FAIL
+    json_valid 0.943 < 0.99
+    category_macro_f1 0.800 < 0.90
+    priority_exact 0.400 < 0.85
+an invalid answer: "Sure! Here is the ticket:\n{\"category\": \"loan\",
+    \"priority\": \"m
+
+== Lab 3: train a LoRA-style adapter ==
+vocab 164 words, rank 4, alpha 8.0
+trainable params 736 of 2640 (27.9%)
+  epoch   1  train 4.2966  val 4.1874
+  epoch  25  train 0.4559  val 0.9119
+  epoch  50  train 0.0876  val 0.5267
+  epoch  75  train 0.0338  val 0.4208
+  epoch 100  train 0.0219  val 0.4248
+early stop at epoch 104, best epoch 79, val loss 0.4143
+model           json_valid category_ma priority_ex product_exa all_fields_
+tuned (val)          1.000       1.000       0.871       0.935       0.839
+  checkpoint lora_A.npy    2752 bytes sha256 d476be9d9036
+  checkpoint lora_B.npy     384 bytes sha256 f3431612f717
+  checkpoint bias.npy       192 bytes sha256 4c886033a060
+  checkpoint vocab.json    1477 bytes sha256 e43040ae98ec
+experiment log: artifacts/experiments/lora-r4-s7.json
+
+== Lab 4: base vs tuned on the test split ==
+model           json_valid category_ma priority_ex product_exa all_fields_
+rules                1.000       0.804       0.514       1.000       0.457
+base                 1.000       0.730       0.429       1.000       0.371
+tuned-lora           1.000       0.974       0.971       0.943       0.886
+deltas tuned - base: {'json_valid': 0.0, 'category_macro_f1': 0.2435,
+    'category_exact': 0.1143, 'priority_exact': 0.5429, 'product_exact':
+    -0.0571, 'all_fields_exact': 0.5143}
+better rows 20, worse rows 2 ['m006', 'm024']
+worse than rules: ['m006', 'm024']
+  m006: My credit card was stolen in a taxi, can you freeze 
+       gold vs tuned: {'category': ('card_lost', 'fraud')}
+  m024: My atm card was stolen on the MRT, can you freeze it
+       gold vs tuned: {'priority': ('high', 'medium')}
+gate tuned: PASS
+wrote artifacts/models/v1/MODEL_CARD.md
+
+== Lab 5: quantize the tuned weights ==
+model           json_valid category_ma priority_ex product_exa all_fields_
+tuned-lora           1.000       0.974       0.971       0.943       0.886
+int8                 1.000       0.974       0.971       0.943       0.886
+int4                 1.000       0.974       1.000       0.914       0.886
+int8: agrees with float32 on 100.0% of rows, max weight error 0.0918
+int4: agrees with float32 on 94.3% of rows, max weight error 1.6697
+  W as float32   10496 bytes (100% of float32)
+  W as int8       2688 bytes (26% of float32)
+  W as int4       1376 bytes (13% of float32)
+saved int8 model artifacts/models/v2 W_q.npy sha256 6f4da3413962
+
+== Lab 6: registry, canary and serving ==
+promote v0: refused
+    category_macro_f1 0.730 < 0.90
+    priority_exact 0.429 < 0.85
+promote v1: ok
+canary_percent=20
+v0   rejected     f1=0.730 prio=0.429  base, no adapter
+v1   production   f1=0.974 prio=0.971  LoRA r4 float32
+v2   staging      f1=0.974 prio=0.971  LoRA r4 int8
+GET /healthz {'status': 'ok'}
+GET /readyz {'status': 'ready', 'production': 'v1', 'staging': 'v2',
+    'canary_percent': 20}
+no key -> 401
+chat -> 200 route production version v1
+  content: {"category": "fraud", "priority": "high", "product":
+    "credit_card", "summary": "Possible fraud on credit card"}
+200 users -> {'canary': 43, 'production': 157}
+cust-0007 three times -> ['production', 'production', 'production'] bucket
+    20
+too long -> 413
+metrics:
+   ticket_pii_masked_total{kind="PHONE"} 4
+   ticket_requests_total{route="canary",status="200",version="v2"} 43
+   ticket_requests_total{route="production",status="200",version="v1"} 161
+drift after 204 requests: psi 0.2425 -> watch
+drift after a fraud wave: psi 0.8214 -> act
+after promote v2: v2
+rollback -> v1 | reload: {'production': 'v1', 'canary_percent': 0}
+canary_percent=0
+v0   rejected     f1=0.730 prio=0.429  base, no adapter
+v1   production   f1=0.974 prio=0.971  LoRA r4 float32
+v2   rolled_back  f1=0.974 prio=0.971  LoRA r4 int8

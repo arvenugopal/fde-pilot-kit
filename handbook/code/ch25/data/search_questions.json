@@ -1,0 +1,14 @@
+[
+ {"question": "How late can the band play?", "rule_id": "S4"},
+ {"question": "When do I have to send the application?", "rule_id": "S1"},
+ {"question": "How many stewards for 850 visitors?", "rule_id": "S5"},
+ {"question": "Which papers do I need for 300 visitors?", "rule_id": "S2"},
+ {"question": "Can we light fireworks at midnight?", "rule_id": "S7"},
+ {"question": "How much insurance for 2,000 visitors?", "rule_id": "S6"},
+ {"question": "Is Castle Yard big enough for 500 guests?", "rule_id": "S3"},
+ {"question": "Two events want the same day. Who gets the place?", "rule_id": "S9"},
+ {"question": "When do we get the deposit back?", "rule_id": "S11"},
+ {"question": "Can the applicant object to a decision?", "rule_id": "S10"},
+ {"question": "Can the officer make an exception for a good cause?", "rule_id": "S8"},
+ {"question": "We sell sausages and beer. What do we need?", "rule_id": "S12"}
+]

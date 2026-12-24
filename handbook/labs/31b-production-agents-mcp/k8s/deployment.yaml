@@ -1,0 +1,55 @@
+# One replica on purpose: approvals, idempotency keys and the audit chain
+# live in memory in this lab. Move them to a database before you scale.
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: tanjong-agent
+  labels: {app: tanjong-agent}
+spec:
+  replicas: 1
+  strategy: {type: Recreate}
+  selector:
+    matchLabels: {app: tanjong-agent}
+  template:
+    metadata:
+      labels: {app: tanjong-agent}
+    spec:
+      automountServiceAccountToken: false
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        seccompProfile: {type: RuntimeDefault}
+      containers:
+        - name: api
+          image: registry.example.com/tanjong-agent:1.0.0
+          imagePullPolicy: IfNotPresent
+          ports:
+            - {name: http, containerPort: 8080}
+          envFrom:
+            - configMapRef: {name: tanjong-agent-config}
+            - secretRef: {name: tanjong-agent-keys}
+          resources:
+            requests: {cpu: 100m, memory: 128Mi}
+            limits: {cpu: 500m, memory: 256Mi}
+          readinessProbe:
+            httpGet: {path: /readyz, port: http}
+            periodSeconds: 5
+            timeoutSeconds: 2
+          livenessProbe:
+            httpGet: {path: /healthz, port: http}
+            periodSeconds: 10
+            timeoutSeconds: 2
+            failureThreshold: 3
+          securityContext:
+            allowPrivilegeEscalation: false
+            readOnlyRootFilesystem: true
+            capabilities: {drop: ["ALL"]}
+          volumeMounts:
+            - {name: audit, mountPath: /var/log/agent}
+            - {name: tmp, mountPath: /tmp}
+      volumes:
+        # Lab only. Use durable, write-once storage for a real audit log.
+        - {name: audit, emptyDir: {}}
+        - {name: tmp, emptyDir: {}}

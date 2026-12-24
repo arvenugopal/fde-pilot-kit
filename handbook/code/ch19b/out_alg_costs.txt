@@ -1,0 +1,12 @@
+steps: 2^20 = 1048576 | 200^3 = 8000000 | 3000^2 = 9000000 | 10^6 * log2 = 19931569
+halvings: 10^6 -> 20 | 10^9 -> 30
+simple loop steps per second: 25 million
+sort 1 million floats: 0.31 s
+empty a queue of 200000: list.pop(0) 5.99 s, deque.popleft() 0.013 s
+look up 20,000 names: list 2.13 s, set 0.0011 s
+checks for an answer up to 10^12: 40
+11 & 10 = 10 | 2^31 bits hold 2 * 10^9: 31
+200,000 squared at 10 million steps per second: 1.1 hours
+greedy packs for 30: 6 | best: 3
+top customer of both machines: Y
+pairs of 1 million names: 5.00e+11

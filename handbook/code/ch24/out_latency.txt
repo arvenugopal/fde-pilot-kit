@@ -1,0 +1,6 @@
+path                          mean    p50    p95   (ms)
+today, with answer           1,464  1,426  2,009
+today, search only             573    561    773
+search with 40% cache hits     346    468    732
+new path, rerank 20             84     83    106
+new path, rerank 10             74     73     95

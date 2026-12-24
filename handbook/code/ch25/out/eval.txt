@@ -1,0 +1,35 @@
+                                            careful       careless
+Next step right                            15 of 18       11 of 18
+Too loose (dangerous)                       0 of 18        0 of 18
+Too careful (costs time)                    3 of 18        7 of 18
+Too loose, if the model decided             0 of 18       13 of 18
+Exactly the right open rules               16 of 18       11 of 18
+Facts right                              169 of 171     153 of 171
+Facts missing or in doubt                  2 of 171      18 of 171
+False values from the model                       0             20
+False values accepted as facts                    0              0
+Contact data seen by the model              1 of 88        1 of 88
+Drafts written by the model                18 of 18        0 of 18
+Cases where the model failed                0 of 18        0 of 18
+Model calls per case                            5.4           13.4
+
+Look at these (careful):
+  E-2027-002: the model saw "Tilo Brandner"
+  E-2027-010: want approve, got weigh
+  E-2027-016: want ask, got weigh
+  E-2027-018: want ask, got weigh
+
+Look at these (careless):
+  E-2027-002: want approve, got weigh
+  E-2027-002: the model saw "Tilo Brandner"
+  E-2027-008: want ask, got weigh
+  E-2027-009: want ask, got weigh
+  E-2027-010: want approve, got weigh
+  E-2027-014: want ask, got weigh
+  E-2027-016: want ask, got weigh
+  E-2027-018: want ask, got weigh
+
+Rule search: right section in the top 3 for 9 of 12 questions
+  missed: How late can the band play?
+  missed: Which papers do I need for 300 visitors?
+  missed: We sell sausages and beer. What do we need?

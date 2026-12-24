@@ -1,0 +1,15 @@
+new files: 8 | chunks: 35
+customer -> returns_en.md, battery_en.md, returns_en.md
+sales    -> dealer_en.md, dealer_en.md, dealer_en.md
+
+Q: How long can I return a bicycle?
+A: You can return it within 30 days of delivery. [1]
+   sources: ['returns_en.md'] | problems: -
+
+Q: Which frame colour is best?
+A: NOT FOUND
+   sources: - | problems: -
+
+Q: Kann ich einen Helm zurückgeben?
+A: Ein Helm kann mit Siegel zurück. [1] Sie haben 90 Tage.
+   sources: ['garantie_de.md'] | problems: ['no source: Sie haben 90 Tage.']

@@ -1,0 +1,2 @@
+Classify this support mail as billing, delivery, technical or
+cancellation: {{input}}

@@ -1,0 +1,4 @@
+at the start                open needs: api=2 auth=1 web=2
+wave 1: cache, db, docs     open needs: api=0 auth=0
+wave 2: api, auth           open needs: web=0
+wave 3: web                 open needs: none

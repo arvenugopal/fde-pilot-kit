@@ -1,0 +1,4 @@
+['a b c d', 'd e f g', 'g h i j']
+[1.184, 0.0, 0.606]
+False True
+Call [PHONE] or [EMAIL], [NRIC]

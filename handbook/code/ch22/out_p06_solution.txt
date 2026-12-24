@@ -1,0 +1,7 @@
+region  product  revenue  row_number  rank  dense_rank
+------  -------  -------  ----------  ----  ----------
+north   drill    900      1           1     1
+north   hammer   700      3           2     2
+north   saw      700      2           2     2
+south   paint    500      1           1     1
+south   brush    200      2           2     2

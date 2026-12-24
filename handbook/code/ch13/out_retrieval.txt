@@ -1,0 +1,3 @@
+filter after top-3:  []
+filter before top-3: ['handbook']
+after rights change: []

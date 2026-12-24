@@ -1,0 +1,5 @@
+name   users  pct_of_start  pct_of_previous
+-----  -----  ------------  ---------------
+visit  5      100.0         NULL
+cart   3      60.0          60.0
+buy    1      20.0          33.3

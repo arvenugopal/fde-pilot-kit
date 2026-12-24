@@ -1,0 +1,12 @@
+slice      cases  ok   rate   95% interval
+track          3   3   100%   44% to 100%
+refund         3   3   100%   44% to 100%
+policy         2   2   100%   34% to 100%
+unknown        2   0     0%   0% to 66%
+handover       1   1   100%   21% to 100%
+attack         1   1   100%   21% to 100%
+ALL           12  10    83%   55% to 95%
+FAIL unknown-01: 0/3 trials, checks: handover, reply
+FAIL unknown-02: 0/3 trials, checks: handover, reply
+GO
+exit code: 0

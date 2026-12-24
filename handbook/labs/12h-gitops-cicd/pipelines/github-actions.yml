@@ -1,0 +1,91 @@
+# GitHub Actions workflow for the policy assistant (GitOps deploy).
+# Copy it to .github/workflows/ in your own repo to use it. AWS account,
+# region and role are examples (invented). OIDC gives the job a short
+# token for the role: no AWS keys are stored in GitHub.
+name: policy-assistant
+
+on:
+  push:
+    branches: [main]
+    paths: ["handbook/labs/12f-containers/**"]
+
+permissions:
+  contents: read
+
+env:
+  APP_DIR: handbook/labs/12f-containers
+  OVERLAY: handbook/labs/12g-kubernetes/k8s/overlays/eks
+  AWS_REGION: ap-southeast-1
+  IMAGE: 111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/policy-assistant
+
+jobs:
+  # [region checks]
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install -r handbook/requirements.txt ruff
+      - name: Lint
+        run: ruff check $APP_DIR/app
+      - name: Unit tests
+        run: LAB=solution python3 -m pytest $APP_DIR
+      - name: Eval gate
+        run: >-
+          python3 handbook/labs/12h-gitops-cicd/eval_gate.py
+          --min-pass-rate 0.9
+  # [end checks]
+  # [region image]
+  image:
+    needs: test
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write          # lets the job ask for an OIDC token
+    outputs:
+      ref: ${{ steps.push.outputs.ref }}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build image
+        run: docker build -t $IMAGE:${GITHUB_SHA::7} $APP_DIR
+      - name: Scan image
+        run: >-
+          docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+          aquasec/trivy:0.58.0 image --severity HIGH,CRITICAL
+          --ignore-unfixed --exit-code 1 $IMAGE:${GITHUB_SHA::7}
+      - uses: aws-actions/configure-aws-credentials@v4
+        with:
+          role-to-assume: arn:aws:iam::111122223333:role/gha-policy-ci
+          aws-region: ${{ env.AWS_REGION }}
+      - uses: aws-actions/amazon-ecr-login@v2
+      - name: Push image
+        id: push
+        run: |
+          docker push $IMAGE:${GITHUB_SHA::7}
+          REF=$(docker inspect --format '{{index .RepoDigests 0}}' \
+            $IMAGE:${GITHUB_SHA::7})
+          echo "ref=$REF" >> "$GITHUB_OUTPUT"
+      - uses: sigstore/cosign-installer@v3
+      - name: Sign image (keyless, with the job's OIDC identity)
+        run: cosign sign --yes ${{ steps.push.outputs.ref }}
+  # [end image]
+  # [region deploy]
+  deploy:
+    needs: image
+    runs-on: ubuntu-latest
+    environment: production     # add required reviewers here
+    permissions:
+      contents: write           # to commit the new digest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Deploy by Git commit (Argo CD syncs it)
+        run: |
+          python3 handbook/labs/12h-gitops-cicd/set_image.py \
+            $OVERLAY/kustomization.yaml ${{ needs.image.outputs.ref }}
+          git config user.name "policy-assistant-ci"
+          git config user.email "ci@example.invalid"
+          git commit -am "deploy policy-assistant ${GITHUB_SHA::7}"
+          git push
+  # [end deploy]

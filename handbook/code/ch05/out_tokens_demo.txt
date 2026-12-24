@@ -1,0 +1,10 @@
+5 tokens: The| invoice| is| overdue|.
+7 tokens: Die| Rechnung| ist| über|f|ällig|.
+5 tokens: Leb|ens|versicherung|sges|ellschaft
+8 tokens: How| many| r|'s| are| in| strawberry|?
+3 tokens: 123|456|78
+
+same message in  words  o200k  vs English  cl100k  vs English
+English             32     37       1.00x      37       1.00x
+German              29     41       1.11x      51       1.38x
+Arabic              24     44       1.19x     103       2.78x

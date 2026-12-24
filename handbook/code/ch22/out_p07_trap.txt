@@ -1,0 +1,5 @@
+order_id  total  paid
+--------  -----  ----
+1         220    200
+2         100    100
+3         NULL   NULL

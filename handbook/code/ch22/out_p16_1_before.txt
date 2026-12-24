@@ -1,0 +1,8 @@
+Seq Scan on big_orders  (cost=0.00..24853.00 rows=245 width=8)
+      (actual time=34.418..44.497 rows=139 loops=1)
+  Filter: ((status = 'open'::text) AND (date(created_at) =
+        '2026-10-05'::date))
+  Rows Removed by Filter: 999861
+  Buffers: shared hit=7353
+Planning Time: 0.060 ms
+Execution Time: 44.519 ms

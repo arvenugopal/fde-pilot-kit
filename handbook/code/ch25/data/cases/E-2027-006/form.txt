@@ -1,0 +1,16 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Paula Winter
+Address: Schulplatz 1, 90001 Auenbruck
+Phone: 0911 555 0190
+Email: paula.winter@example.org
+
+Event: Charity Choir Concert
+Place: Castle Yard
+First day: 9 May 2027
+Last day: 9 May 2027
+Expected visitors: 190
+Amplified sound: no
+Open fire: no
+
+We are late because our concert hall was closed after water damage on
+14 April. All money goes to the children's hospital.

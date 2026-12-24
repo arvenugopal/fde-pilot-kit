@@ -1,0 +1,6 @@
+6 of 10 rows are good, 4 need a person
+quotes repaired on lines: [2, 4]
+line   7: date: ambiguous date: '03/04/2026'
+line   9: amount: not a number: 'zwölf'
+line  10: order_id already on line 3
+line  11: 3 columns, expected 4

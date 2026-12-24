@@ -1,0 +1,15 @@
+k8s/base: 11 objects, 0 finding(s)
+  9 kinds, all checks pass
+samples/bad-deployment.yaml: 1 objects, 12 finding(s)
+  K001 Deployment/quick-demo/app: no livenessProbe
+  K001 Deployment/quick-demo/app: no readinessProbe
+  K002 Deployment/quick-demo/app: no requests.cpu
+  K002 Deployment/quick-demo/app: no requests.memory
+  K002 Deployment/quick-demo/app: no limits.cpu
+  K002 Deployment/quick-demo/app: no limits.memory
+  K003 Deployment/quick-demo/app: runAsNonRoot is not true
+  K004 Deployment/quick-demo/app: allowPrivilegeEscalation is not false
+  K005 Deployment/quick-demo/app: readOnlyRootFilesystem is not true
+  K006 Deployment/quick-demo/app: image 'policy-assistant:latest' not pinned
+  K007 Deployment/quick-demo: fewer than 2 replicas
+  K008 Deployment/quick-demo: no PodDisruptionBudget

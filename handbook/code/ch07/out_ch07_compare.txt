@@ -1,0 +1,7 @@
+8 documents, 1363 words, 25 questions, budget 150 words
+chunking               chunks  stored  cut   bm25  spell  hybrid   MRR
+60 words                   27    1363    3    80%    80%     80%  0.73
+60 words, overlap 15       33    1738    0    88%    88%     92%  0.85
+150 words                  13    1363    1    80%    84%     80%  0.86
+sections                   35    1244    0    92%    96%    100%  0.83
+sections + title           35    1416    0    92%   100%    100%  0.86

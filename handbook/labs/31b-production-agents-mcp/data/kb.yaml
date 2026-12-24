@@ -1,0 +1,34 @@
+# Knowledge base of Tanjong Data Services (an invented company).
+- id: KB-001
+  title: Connect to the VPN
+  text: Open the Tanjong VPN app and sign in with your work account.
+    Approve the sign-in in the authenticator app. If the VPN app shows
+    error 809, restart your laptop and try again.
+- id: KB-002
+  title: Add a printer
+  text: Open Settings, then Printers, then Add printer. Pick the printer
+    with the floor number in its name, for example SG-L5-PRINT.
+- id: KB-003
+  title: Set up email on a phone
+  text: Install the mail app from the company portal. Sign in with your
+    work account. Personal mail apps are not allowed for work email.
+- id: KB-004
+  title: Join the office Wi-Fi
+  text: Choose the network TANJONG-STAFF and sign in with your work
+    account. Guests use TANJONG-GUEST with the code from reception.
+- id: KB-005
+  title: Unlock a locked account
+  text: An account locks after 5 wrong passwords. It unlocks by itself
+    after 30 minutes. For a password reset, ask the helpdesk agent.
+- id: KB-006
+  title: Request new software
+  text: Ask for new software in the company portal under Software
+    requests. Your manager approves the request.
+- id: KB-007
+  title: Report a phishing email
+  text: Use the Report phishing button in the mail app. Do not click any
+    link in the email.
+- id: KB-008
+  title: Laptop is slow
+  text: Restart the laptop and install all updates. If it is still slow
+    after updates, create a ticket with category hardware.

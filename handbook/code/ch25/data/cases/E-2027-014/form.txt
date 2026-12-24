@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Ruth Engel
+Address: Kirchgasse 6, 90001 Auenbruck
+Phone: 0911 555 0166
+Email: ruth.engel@example.org
+
+Event: Neighbourhood Breakfast
+Place: Castle Yard
+First day: 12 June 2027
+Last day: 12 June 2027
+Expected visitors: 90
+Amplified sound: no
+Open fire: no

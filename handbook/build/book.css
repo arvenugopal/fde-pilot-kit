@@ -1,0 +1,59 @@
+@page { size:176mm 250mm; margin:16.5mm 15mm 15.5mm 15mm;
+  @top-left{content:string(chap); font:9pt 'Source Sans 3'; color:#66747f}
+  @bottom-right{content:counter(page); font:600 9.5pt 'Source Sans 3'; color:#17222b} }
+@page cover{ margin:0; @top-left{content:none} @bottom-right{content:none} }
+@page part{ background:#0f5e6e; @top-left{content:none} @bottom-right{content:none} }
+@page chapstart{ @top-left{content:none} }
+*{box-sizing:border-box}
+html{font-family:'Source Sans 3','DejaVu Sans',sans-serif; font-size:10.5pt; line-height:1.42; color:#17222b}
+body{margin:0}
+p{margin:0 0 6pt; orphans:2; widows:2}
+a{color:#0b5563; text-decoration:none}
+.chapter{break-before:page; page:auto}
+.chno{font-weight:600; font-size:11pt; color:#0f5e6e; margin:6mm 0 1mm}
+h1{font-size:25pt; line-height:1.12; font-weight:700; margin:0 0 6mm; string-set:chap content(); letter-spacing:-.01em; text-wrap:balance; bookmark-level:1}
+h2{font-size:15.5pt; line-height:1.2; font-weight:700; margin:14pt 0 5pt; break-after:avoid; bookmark-level:2; color:#0f4552}
+h3{font-size:12.2pt; line-height:1.25; font-weight:700; margin:10pt 0 3pt; break-after:avoid; bookmark-level:3}
+h4{font-size:11pt; font-weight:700; margin:9pt 0 3pt; break-after:avoid; bookmark-level:none; color:#0f5e6e}
+ul,ol{margin:0 0 8pt; padding-left:15pt} li{margin:0 0 3pt; padding-left:3pt} li>p{margin:0 0 3pt}
+strong{font-weight:700}
+code{font-family:'DejaVu Sans Mono',monospace; font-size:.8em; background:#eff3f5; padding:0 2pt; border-radius:2pt; overflow-wrap:anywhere}
+pre{font-family:'DejaVu Sans Mono',monospace; font-size:7.7pt; line-height:1.36; background:#f4f6f8; border:.5pt solid #d9e0e4; border-radius:3pt; padding:6pt 7pt; margin:3pt 0 8pt; white-space:pre-wrap; overflow-wrap:anywhere; orphans:3; widows:3}
+pre code{font-size:1em; background:none; padding:0; overflow-wrap:anywhere} pre code a{color:inherit; text-decoration:none}
+div.sourceCode{margin:0}
+.codefile{font:600 8.4pt 'Source Sans 3'; color:#51606b; margin:6pt 0 0; break-after:avoid}
+code span.kw,code span.cf{color:#8a2b62; font-weight:bold} code span.st,code span.ch,code span.vs,code span.ss{color:#1c6b3a}
+code span.co,code span.do{color:#6b7780; font-style:italic} code span.dv,code span.fl,code span.bn,code span.cn{color:#9a4b00} code span.fu,code span.bu,code span.dt,code span.at,code span.im{color:#0b5563}
+table{width:100%; border-collapse:collapse; margin:3pt 0 9pt; font-size:9.3pt; line-height:1.33}
+thead{display:table-header-group} tr{break-inside:avoid}
+th{ text-align:left; font-weight:700; border-bottom:1pt solid #17222b; padding:3pt 7pt 3pt 0; vertical-align:bottom}
+td{border-bottom:.4pt solid #cfd7dc; padding:2.8pt 7pt 2.8pt 0; vertical-align:top; overflow-wrap:break-word}
+.box{background:#eef4f5; border-radius:4pt; padding:6pt 9pt 2pt; margin:5pt 0 9pt}
+.box .lab{font-weight:700; font-size:9.6pt; color:#0f5e6e; margin:0 0 2pt; break-after:avoid}
+.box>pre,.box .sourceCode pre{background:#fff}
+.say,.strong,.script{background:#eaf5ec} .say .lab,.strong .lab,.script .lab{color:#1c6b3a}
+.mistake,.warn,.weak{background:#fcefe9} .mistake .lab,.warn .lab,.weak .lab{color:#a63c14}
+.added{background:#eef0fb; border-left:3pt solid #3b4fa8} .added .lab{color:#2c3d8f}
+.example,.reported,.practice{background:#fbf3e2} .example .lab,.reported .lab,.practice .lab{color:#7d5506}
+.key,.mistake,.check{break-inside:avoid}
+figure{margin:6pt 0 11pt; text-align:center; break-inside:avoid} figcaption{font-size:9.2pt; color:#51606b; margin-top:3pt}
+sup.cite{font-size:7pt; line-height:0; margin-left:1pt}
+.srcs{font-size:8.8pt; line-height:1.36} .src{margin:0 0 4pt; padding-left:16pt; text-indent:-16pt; overflow-wrap:anywhere} .src b{display:inline-block; width:16pt; text-indent:0; color:#0f5e6e}
+blockquote{margin:4pt 0 9pt; padding:0 0 0 10pt; color:#36444e; border-left:1.5pt solid #b9c5cb}
+hr{border:0; border-top:.5pt solid #cfd7dc; margin:12pt 0}
+.toc{break-before:page} .toch{string-set:chap content(); font-size:24pt}
+.tpart{font-weight:700; font-size:12.5pt; color:#0f5e6e; margin:13pt 0 3pt; break-after:avoid}
+.tch{font-weight:600; margin:5pt 0 1pt; break-after:avoid} .tch .n{display:inline-block; width:18pt}
+.ts{font-size:9.3pt; line-height:1.4; padding-left:18pt} .toc a{color:#17222b}
+.toc a::after{content:leader('.') target-counter(attr(href), page); font-weight:400; color:#66747f}
+.part{page:part; break-before:page; color:#fff; height:200mm} .pn{font-size:13pt; font-weight:600; margin-top:55mm; opacity:.85} .pt{font-size:32pt; font-weight:700; line-height:1.1; margin:2mm 0 8mm; text-wrap:balance}
+.part p{font-size:12.5pt; max-width:115mm} .part ul{padding-left:14pt; font-size:11.5pt; max-width:120mm}
+.cover{page:cover; width:176mm; height:250mm; background:#0f4552; color:#fff; position:relative; overflow:hidden; bookmark-level:none}
+.cover .bg{position:absolute; left:0; top:0; width:176mm; height:250mm}
+.cover .ct{position:absolute; left:18mm; top:17mm; width:140mm}
+.cover .au{font-size:17pt; font-weight:700; line-height:1.2} .cover .wi{font-size:11.5pt; opacity:.9; margin-top:.5mm}
+.cover .t{font-size:38pt; line-height:1.04; font-weight:700; letter-spacing:-.015em; margin-top:11mm; color:#fdf3e1} .cover .s{font-size:14.5pt; line-height:1.35; margin-top:6mm}
+.back{break-before:page} .back .ct{top:20mm} .back .q{font-size:23pt; line-height:1.14; font-weight:700; color:#ffc98a; margin-bottom:6mm; text-wrap:balance}
+.back p{font-size:12pt; line-height:1.45; margin:0 0 4mm; max-width:132mm} .back ul{font-size:12pt; line-height:1.45; padding-left:14pt; margin:0 0 5mm} .back li{margin-bottom:1mm} .back .fi{font-size:9.6pt; opacity:.88}
+
+.edition{break-before:page; page:chapstart} .edition h1{font-size:20pt} .edition p{margin:0 0 6pt}

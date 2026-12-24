@@ -1,0 +1,5 @@
+# Runtime libraries of the helpdesk agent. Pin exact versions in your
+# own project (pip freeze or a lock file) before you build an image.
+fastapi>=0.110
+uvicorn>=0.29
+pyyaml>=6.0

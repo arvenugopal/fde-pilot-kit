@@ -1,0 +1,18 @@
+One request, medium model: $0.0046
+Per 1,000 requests: $4.60
+Month, 20,000 requests a day: $2,760
+  with 2,500 tokens from the prompt cache: $1,410
+  plus 15% answered from our own cache: $1,198
+
+Routing (budget $0.03 per request):
+  FAQ, fast                  -> small
+  Email draft                -> medium
+  Contract check             -> large
+  Contract check, live chat  -> none
+
+Cascade (threshold 0.8):
+  Opening hours?       -> small, tried ['small'], $0.0005
+  Check this contract  -> large, tried ['small', 'large'], $0.0235
+  10 questions: $0.0510 with the cascade, $0.2300 with large only
+
+Cache: 1 hits, 4 misses

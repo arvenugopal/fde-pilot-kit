@@ -1,0 +1,24 @@
+# Argo CD Application: keeps the cluster equal to the EKS overlay in Git.
+# Replace repoURL with your own fork. Argo CD runs in the cluster and
+# pulls; the CI job never needs cluster credentials. The namespace
+# comes from the manifests, so no CreateNamespace option is set.
+apiVersion: argoproj.io/v1alpha1
+kind: Application
+metadata:
+  name: policy-assistant
+  namespace: argocd
+  finalizers:
+    - resources-finalizer.argocd.argoproj.io
+spec:
+  project: default
+  source:
+    repoURL: https://github.com/YOUR-ORG/fde-pilot-kit.git
+    targetRevision: main
+    path: handbook/labs/12g-kubernetes/k8s/overlays/eks
+  destination:
+    server: https://kubernetes.default.svc
+    namespace: policy-assistant
+  syncPolicy:
+    automated:
+      prune: true
+      selfHeal: true

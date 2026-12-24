@@ -1,0 +1,3 @@
+{"is_invoice": false, "invoice_number": null,
+ "invoice_date": null, "net": null, "vat": null,
+ "gross": null, "currency": null}

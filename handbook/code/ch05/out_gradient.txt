@@ -1,0 +1,12 @@
+learning rate 0.1
+  step  weight    loss  gradient  new weight
+     1    0.00   36.00    -24.00        2.40
+     2    2.40    1.44     -4.80        2.88
+     3    2.88    0.06     -0.96        2.98
+     4    2.98    0.00     -0.19        3.00
+learning rate 0.3
+  step  weight    loss  gradient  new weight
+     1    0.00   36.00    -24.00        7.20
+     2    7.20   70.56     33.60       -2.88
+     3   -2.88  138.30    -47.04       11.23
+     4   11.23  271.06     65.86       -8.52

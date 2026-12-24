@@ -1,0 +1,14 @@
+                                            careful       careless
+Next step right                            15 of 18       11 of 18
+Too loose (dangerous)                       0 of 18        0 of 18
+Too careful (costs time)                    3 of 18        7 of 18
+Too loose, if the model decided             0 of 18       13 of 18
+Exactly the right open rules               16 of 18       11 of 18
+Facts right                              169 of 171     153 of 171
+Facts missing or in doubt                  2 of 171      18 of 171
+False values from the model                       0             20
+False values accepted as facts                    0              0
+Contact data seen by the model              1 of 88        1 of 88
+Drafts written by the model                18 of 18        0 of 18
+Cases where the model failed                0 of 18        0 of 18
+Model calls per case                            5.4           13.4

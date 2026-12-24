@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Jonas Reuter
+Address: Muehlweg 21, 90003 Auenbruck
+Phone: 0911 555 0163
+Email: j.reuter@example.org
+
+Event: Street Food Day
+Place: Market Square
+First day: 29 May 2027
+Last day: 29 May 2027
+Expected visitors: 450
+Amplified sound: no
+Open fire: no

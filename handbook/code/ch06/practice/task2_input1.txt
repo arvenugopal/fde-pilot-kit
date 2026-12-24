@@ -1,0 +1,14 @@
+Musterteile GmbH                        Kundennummer: 88213
+Beispielweg 4, 12345 Musterstadt        Rechnung Nr. RE-2026-0417
+                                        Rechnungsdatum: 03.04.2026
+                                        Lieferdatum: 31.03.2026
+Pos  Artikel            Menge   Einzelpreis      Gesamt
+1    Bremsbelag B12        40          8,90      356,00
+2    Kette 11-fach         25         31,40      785,00
+
+Nettobetrag                                    1.141,00 EUR
+zzgl. 19 % MwSt.                                 216,79 EUR
+Rechnungsbetrag                                1.357,79 EUR
+
+Zahlbar bis 03.05.2026. Bei Zahlung innerhalb von 10 Tagen
+2 % Skonto (1.330,63 EUR).

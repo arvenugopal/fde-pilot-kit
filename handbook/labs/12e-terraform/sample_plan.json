@@ -1,0 +1,57 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.13.4",
+  "resource_changes": [
+    {
+      "address": "aws_s3_bucket.docs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "docs",
+      "change": {"actions": ["no-op"]}
+    },
+    {
+      "address": "aws_s3_bucket_versioning.docs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "docs",
+      "change": {"actions": ["create"]}
+    },
+    {
+      "address": "aws_ecr_repository.app",
+      "mode": "managed",
+      "type": "aws_ecr_repository",
+      "name": "app",
+      "change": {"actions": ["update"]}
+    },
+    {
+      "address": "aws_db_instance.vectors",
+      "mode": "managed",
+      "type": "aws_db_instance",
+      "name": "vectors",
+      "change": {"actions": ["delete", "create"]},
+      "action_reason": "replace_because_cannot_update"
+    },
+    {
+      "address": "aws_iam_role_policy.old_admin",
+      "mode": "managed",
+      "type": "aws_iam_role_policy",
+      "name": "old_admin",
+      "change": {"actions": ["delete"]}
+    },
+    {
+      "address": "module.app.aws_apprunner_service.this",
+      "module_address": "module.app",
+      "mode": "managed",
+      "type": "aws_apprunner_service",
+      "name": "this",
+      "change": {"actions": ["create", "delete"]}
+    },
+    {
+      "address": "data.aws_iam_policy_document.read_docs",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "read_docs",
+      "change": {"actions": ["read"]}
+    }
+  ]
+}

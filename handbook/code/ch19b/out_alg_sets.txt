@@ -1,0 +1,9 @@
+choose 200, missing 400
+  choose 300, missing 100
+    choose 100, missing 0  -> found
+  choose 100, missing 300
+choose 300, missing 300
+  choose 100, missing 200
+choose 500, missing 100
+  choose 100, missing 0  -> found
+choose 100, missing 500

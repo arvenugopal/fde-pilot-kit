@@ -1,0 +1,81 @@
+# AWS CodeBuild build spec for the policy assistant (push-style deploy).
+# CodePipeline runs it after the Source stage. Account, region, cluster
+# and key alias are examples (invented). The CodeBuild service role
+# gives ECR push, KMS sign and EKS access: no keys live in this file.
+version: 0.2
+
+env:
+  variables:
+    APP_DIR: handbook/labs/12f-containers
+    OVERLAY: handbook/labs/12g-kubernetes/k8s/overlays/eks
+    REGISTRY: 111122223333.dkr.ecr.ap-southeast-1.amazonaws.com
+    CLUSTER: pilot-eks
+    TRIVY: aquasec/trivy:0.58.0
+  exported-variables:
+    - IMAGE_REF
+
+phases:
+  install:
+    runtime-versions:
+      python: 3.12
+    commands:
+      - pip install -r handbook/requirements.txt ruff
+      - >-
+        curl -sSfL -o /usr/local/bin/cosign https://github.com/sigstore/cosign/releases/download/v2.4.1/cosign-linux-amd64
+        && chmod 0755 /usr/local/bin/cosign
+  # [region checks]
+  pre_build:
+    commands:
+      - ruff check $APP_DIR/app
+      - >-
+        LAB=solution python3 -m pytest $APP_DIR
+        --junitxml=reports/unit.xml
+      - >-
+        python3 handbook/labs/12h-gitops-cicd/eval_gate.py
+        --min-pass-rate 0.9
+  # [end checks]
+  # [region image]
+  build:
+    commands:
+      - export IMAGE=$REGISTRY/policy-assistant
+      - export TAG=$(echo $CODEBUILD_RESOLVED_SOURCE_VERSION | cut -c1-7)
+      - docker build -t $IMAGE:$TAG $APP_DIR
+      - >-
+        docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+        $TRIVY image --severity HIGH,CRITICAL --ignore-unfixed
+        --exit-code 1 $IMAGE:$TAG
+      - >-
+        aws ecr get-login-password |
+        docker login --username AWS --password-stdin $REGISTRY
+      - docker push $IMAGE:$TAG
+      - >-
+        export IMAGE_REF=$(docker inspect
+        --format '{{index .RepoDigests 0}}' $IMAGE:$TAG)
+      - >-
+        cosign sign --yes
+        --key awskms:///alias/policy-assistant-signing $IMAGE_REF
+  # [end image]
+  # [region deploy]
+  post_build:
+    commands:
+      - aws eks update-kubeconfig --name $CLUSTER
+      - >-
+        python3 handbook/labs/12h-gitops-cicd/set_image.py
+        $OVERLAY/kustomization.yaml $IMAGE_REF
+      - kubectl apply -k $OVERLAY
+      - >-
+        kubectl -n policy-assistant rollout status
+        deploy/policy-assistant --timeout=180s ||
+        (kubectl -n policy-assistant rollout undo
+        deploy/policy-assistant && exit 1)
+      - >-
+        kubectl -n policy-assistant run smoke --rm -i --restart=Never
+        --image=curlimages/curl:8.11.1 --
+        curl -fsS http://policy-assistant/healthz
+  # [end deploy]
+
+reports:
+  unit-tests:
+    files:
+      - "reports/*.xml"
+    file-format: JUNITXML

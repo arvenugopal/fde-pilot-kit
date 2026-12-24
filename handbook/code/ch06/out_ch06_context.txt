@@ -1,0 +1,7 @@
+budget               2500     1000      600
+used                 1638      999      595
+rules                full     full     full
+search_results       full     full      cut
+history              full      cut  dropped
+old_summary          full  dropped  dropped
+question             full     full     full

@@ -1,0 +1,6 @@
+15 questions, 10 with an answer in the documents
+correct (answerable)       70%
+refused by mistake         10%
+invented an answer         20%
+faithfulness (claims)      83%
+answers fully faithful     70%

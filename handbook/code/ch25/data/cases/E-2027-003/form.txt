@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Ines Falk
+Address: Torgasse 9, 90001 Auenbruck
+Phone: 0911 555 0115
+Email: ines.falk@example.org
+
+Event: Flea Market for Schools
+Place: Market Square
+First day: 24 April 2027
+Last day: 24 April 2027
+Expected visitors: 450
+Amplified sound: no
+Open fire: no

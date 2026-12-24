@@ -1,0 +1,20 @@
+Example monthly cost, on-demand (example prices, USD):
+  on_demand     1632.00
+  embeddings       0.00
+  dedicated        0.00
+  total         1632.00
+Example dedicated cluster, 1 replica of 24.04 units:
+  dedicated    17308.80
+
+Policy findings:
+  [high] APP_MANAGES_GENAI
+      #2 app identity can manage generative-ai-family, use 'use'
+  [high] ANY_USER_NO_CONDITION
+      #3 any-user with no where clause
+  [high] MANAGE_ALL_IN_TENANCY
+      #4 gives full control of the whole tenancy
+  [medium] TENANCY_SCOPE
+      #2 is for the whole tenancy, name a compartment
+  [medium] PARSE_ERROR
+      #6 does not match the syntax
+5 findings

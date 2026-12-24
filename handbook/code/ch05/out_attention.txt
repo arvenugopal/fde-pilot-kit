@@ -1,0 +1,20 @@
+queries (what I look for)
+  server      1.00    0.00
+  crashed     1.00    0.00
+  it          2.00    0.00
+keys (what I offer)
+  server      2.00    0.00
+  crashed    -1.00    1.00
+  it          1.00    1.00
+scores = q @ k.T / sqrt(2)
+  server      1.41   -0.71    0.71
+  crashed     1.41   -0.71    0.71
+  it          2.83   -1.41    1.41
+weights after causal mask and softmax
+  server      1.00    0.00    0.00
+  crashed     0.89    0.11    0.00
+  it          0.80    0.01    0.19
+new vectors = weights @ values
+  server      1.00    0.00
+  crashed     0.89    0.11
+  it          0.99    0.20

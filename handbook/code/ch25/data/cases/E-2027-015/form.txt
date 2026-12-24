@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Henrik Park
+Address: Wiesenweg 15, 90002 Auenbruck
+Phone: (0911) 555-0127
+Email: henrik.park@example.org
+
+Event: Kite Morning
+Place: River Park
+First day: 08/05/2027
+Last day: 08/05/2027
+Expected visitors: 140
+Amplified sound: no
+Open fire: no

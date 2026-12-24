@@ -1,0 +1,10 @@
+KV cache per token: 131,072 bytes
+KV cache per 8,192-token sequence: 1.07 GB
+32 sequences of 8,192 tokens: 34.4 GB
+24 GB GPU, 16.1 GB weights: 5 sequences of 8,192 tokens
+80 GB GPU, 16.1 GB weights: 52 sequences of 8,192 tokens
+Output lengths: [12, 3, 3, 3, 10, 2, 2, 9] with 4 slots
+  static_steps: 22
+  continuous_steps: 14
+  static_util: 0.5
+  continuous_util: 0.786

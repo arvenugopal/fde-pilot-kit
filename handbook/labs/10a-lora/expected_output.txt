@@ -1,0 +1,17 @@
+Data: train 16, valid 4, test 4; bad rows 0; leaks train/test 0
+Trainable weights for one 4096 x 4096 layer
+  full   :   16,777,216
+  r=8    :       65,536  (0.39%)
+  r=16   :      131,072  (0.78%)
+LoRA r=16 on all linear layers of an 8B model: 41,943,040
+Memory for weights + optimizer (GB, before activations)
+  8B full  :  144.0
+  8B lora  :   16.8
+  8B qlora :    4.8
+Training: loss 0.2860 -> 0.000546 (99.8% lower)
+Merged weights give the same output: True
+Rank sweep (alpha = 2r, 300 steps): loss lower by
+  r=1:  52.1%
+  r=2:  91.9%
+  r=4:  99.8%
+  r=8:  99.9%

@@ -1,0 +1,4 @@
+city      lines  net_eur
+--------  -----  -------
+Dresden   1      25.00
+Mannheim  1      40.00

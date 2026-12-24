@@ -1,0 +1,6 @@
+1 validate : ['unknown x', 'ticket_id has the wrong format']
+2 stop     : tool_calls None
+3 decide   : allow approve deny
+4 backoff  : [0.032, 0.03, 0.26]
+5 jsonrpc  : hi
+6 chain    : 1

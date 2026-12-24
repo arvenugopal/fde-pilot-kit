@@ -1,0 +1,5 @@
+5 rows with the same timestamp, page size 2
+  naive  : ['A-1', 'A-2']
+  cursor : ['A-1', 'A-2', 'A-3', 'A-4', 'A-5']
+watermark is now 2000
+late row found: True (rows read: 2)

@@ -1,0 +1,38 @@
+# AKS overlay. Registry name and client id are examples (invented).
+#
+# Microsoft Entra Workload ID needs two things: the client id annotation
+# on the service account, and the label azure.workload.identity/use on
+# the pod. You also create a federated identity credential that trusts
+# this service account (see the chapter).
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: policy-assistant
+    newName: pilotregistry.azurecr.io/policy-assistant
+    newTag: "0.1.0"
+patches:
+  - target:
+      kind: ServiceAccount
+      name: policy-assistant
+    patch: |-
+      apiVersion: v1
+      kind: ServiceAccount
+      metadata:
+        name: policy-assistant
+        annotations:
+          azure.workload.identity/client-id: "00000000-0000-0000-0000-000000000000"
+  - target:
+      kind: Deployment
+      name: policy-assistant
+    patch: |-
+      apiVersion: apps/v1
+      kind: Deployment
+      metadata:
+        name: policy-assistant
+      spec:
+        template:
+          metadata:
+            labels:
+              azure.workload.identity/use: "true"

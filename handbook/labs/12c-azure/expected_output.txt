@@ -1,0 +1,16 @@
+Example monthly cost (example prices, USD):
+  model       552.00
+  search      248.20
+  logs         60.00
+  total       860.20
+
+Findings:
+  [high] APP_USES_PERSON
+      dev.lim@example.com is a User, give the app a managed identity
+  [high] BROAD_ROLE_AT_SUBSCRIPTION
+      vendor-team has Contributor on the whole subscription
+  [high] KEY_AUTH_ENABLED
+      the AI account accepts keys, set local_auth_enabled = false
+  [medium] AI_ROLE_TOO_WIDE
+      dev.lim@example.com has it on a resource_group, use the AI account
+4 findings

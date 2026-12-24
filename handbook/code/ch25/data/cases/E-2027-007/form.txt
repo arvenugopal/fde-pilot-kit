@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Sam Becker
+Address: Ringstrasse 44, 90004 Auenbruck
+Phone: 0911 555 0136
+Email: sam.becker@example.org
+
+Event: Old Car Show
+Place: Market Square
+First day: 16 May 2027
+Last day: 16 May 2027
+Expected visitors: 200
+Amplified sound: no
+Open fire: no

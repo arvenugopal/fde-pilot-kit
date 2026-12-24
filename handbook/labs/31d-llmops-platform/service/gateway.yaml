@@ -1,0 +1,63 @@
+# Gateway config (invented teams, keys and prices: lab only).
+# Prices are USD per 1 million tokens. They are NOT real prices.
+# key_sha256 is the sha256 of the team's key. The key itself is never
+# stored here. Make one with:
+#   python3 -c "import hashlib;print(hashlib.sha256(b'KEY').hexdigest())"
+
+settings:
+  cache_ttl_s: 300
+  cache_max_entries: 1000
+  breaker_failures: 5          # failures in a row that open a breaker
+  breaker_open_s: 30           # how long it stays open
+  retry_base_ms: 200
+  retry_max_ms: 2000
+
+providers:
+  fast-small:   {kind: fake, latency_ms: 120, jitter_pct: 30,
+                 failure_pct: 1, usd_in: 0.15, usd_out: 0.60}
+  big-premium:  {kind: fake, latency_ms: 900, jitter_pct: 20,
+                 failure_pct: 1, usd_in: 3.00, usd_out: 15.00,
+                 answer_tokens: 600}   # a chatty model
+  flaky-cheap:  {kind: fake, latency_ms: 80, jitter_pct: 30,
+                 failure_pct: 30, usd_in: 0.05, usd_out: 0.20}
+  slow-backup:  {kind: fake, latency_ms: 2500, jitter_pct: 0,
+                 failure_pct: 0, usd_in: 0.10, usd_out: 0.40}
+  local-ollama: {kind: ollama, model: "llama3.2", enabled: false,
+                 url: "http://localhost:11434", usd_in: 0, usd_out: 0}
+
+routes:                         # the model names teams can ask for
+  chat-small: {chain: [flaky-cheap, fast-small], timeout_ms: 1500,
+               retries: 1}
+  chat-large: {chain: [big-premium, fast-small], timeout_ms: 3000,
+               retries: 1}
+  chat-cheap: {chain: [flaky-cheap], timeout_ms: 1500, retries: 0}
+  chat-slow:  {chain: [slow-backup, fast-small], timeout_ms: 1000,
+               retries: 0}
+  chat-local: {chain: [local-ollama, fast-small], timeout_ms: 20000,
+               retries: 0}
+
+teams:
+  payments:
+    key_sha256:
+      b77ea276fed18b46db266cb94ba4424b35529716b6261c376abddbb3bc8b7aa2
+    models: [chat-small, chat-large, chat-cheap, chat-slow]
+    rate_per_s: 5
+    burst: 10
+    tokens_per_day: 200000
+    usd_per_day: 0.50
+  hr-bot:
+    key_sha256:
+      d0599f7c7264b7ba5dbc95dffa7943ffb43a483d7b24277b69ccdc0422345480
+    models: [chat-small]
+    rate_per_s: 1
+    burst: 3
+    tokens_per_day: 5000
+    usd_per_day: 0.05
+  search:
+    key_sha256:
+      5c7bedb3ccd8b2652c4363f18ceb51876cb0bf50b6df9b8102e6074e55d9dc1f
+    models: [chat-small, chat-large, chat-local]
+    rate_per_s: 20
+    burst: 40
+    tokens_per_day: 1000000
+    usd_per_day: 10.00

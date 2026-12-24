@@ -1,0 +1,5 @@
+1,000,000 vectors x 768 numbers = 3.07 GB, 2 CPU cores
+scan with top 10:                 186 ms
+only pick 10: argpartition          1 ms
+only pick 10: full sort            19 ms
+64 questions in one step:        1388 ms, 22 ms each

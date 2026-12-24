@@ -24,6 +24,18 @@ This kit makes each of those a command with evidence behind it:
 | What will it cost and return? | `fde handover` | Cost forecast, ROI and payback from the measured numbers |
 | Can our team run it? | `fde handover` | Architecture, runbook, eval evidence, handover checklist |
 
+## The FDE handbook: enhanced community edition
+
+The [`handbook/`](handbook/) folder holds a full course and interview guide for forward deployed engineers: 56
+chapters in nine parts, 24 hands-on labs with 500 automatic checks, four cloud tracks (AWS, GCP, Azure, Oracle),
+DevOps, Singapore and Malaysia rules, a capstone and four production AI tracks. Every lab runs on a laptop for
+free. Read the [PDF](handbook/FDE-Handbook-Enhanced-Edition.pdf) or start at
+[handbook/README.md](handbook/README.md).
+
+It builds on [The Forward Deployed Engineer Interview Handbook](https://github.com/lilyanAhmetoglu/fde-interview-handbook)
+(843 pages) by Lilyan Aldimashki, and was enhanced and polished for the community by Venugopal A.R. The handbook
+text is CC BY-NC-SA 4.0 and its code is MIT; see [handbook/README.md](handbook/README.md#licence).
+
 ## Quickstart (Mac or Linux, about two minutes)
 
 ```bash

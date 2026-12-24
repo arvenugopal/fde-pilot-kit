@@ -1,0 +1,46 @@
+1. A how-to question: one tool, then the answer
+  [done] See KB-001 (Connect to the VPN): Open the Tanjong VPN app a...
+      step 1 model tool_calls
+      step 1 tool  search_kb
+      step 2 model final
+2. Tickets: own ticket, someone else's ticket, bad id
+  [done] Ticket INC-10001 is in progress: VPN drops every 10 minutes.
+  [done] I could not do that: ticket INC-10003 not found
+  [done] I could not do that: invalid arguments: 'ticket_id' has the...
+3. A risky tool waits for a person
+  [waiting_approval] A helpdesk lead must approve this first. Approv...
+  approval id: APR-97e80c6785
+  amir lists approvals -> 403
+  lin sees pending    -> [('APR-97e80c6785', 'reset_password_request')]
+  lin approves        -> executed RST-0001
+  approve again       -> 409 approval is executed
+  [done] I could not do that: permission denied: role employee may n...
+4. Idempotency: the same request twice in one conversation
+  [done] I opened ticket INC-10005 with priority medium.
+  [done] I opened ticket INC-10005 with priority medium.
+  same ticket: True
+5. Reliability: two 503 errors, then success (retries)
+  [done] Ticket INC-10001 is in progress: VPN drops every 10 minutes.
+  attempts in the audit trail: [3]
+6. Circuit breaker: the backend keeps failing
+  [done] I could not do that: get_ticket failed with a temporary err...
+  [done] I could not do that: get_ticket failed with a temporary err...
+  [done] I could not do that: get_ticket failed with a temporary err...
+  [done] I could not do that: get_ticket is paused after repeated fa...
+  breaker: open | readyz: ['get_ticket']
+7. The same tools over MCP (stdio, JSON-RPC 2.0)
+  discover -> ['2026-07-28', '2025-11-25']
+  tools    -> create_ticket, get_ticket, reset_password_request, search_kb
+  call     -> False in progress
+  bad args -> True invalid arguments: 'ticket_id' has the w
+  risky    -> pending
+  old ver  -> -32022 ['2026-07-28', '2025-11-25']
+  exit code 0
+8. Audit trail: verify, then tamper with one record
+  verify  -> {'ok': True, 'records': 18, 'first_bad': -1}
+  tampered-> first bad record: 3
+9. Metrics (a few lines of /metrics)
+  agent_runs_total{status="done"} 7
+  agent_runs_total{status="waiting_approval"} 1
+  agent_blocked_total{tool="reset_password_request"} 1
+  agent_approvals_total{status="executed"} 1

@@ -12,3 +12,8 @@ build/
 *.tfstate*
 .terraform.lock.hcl
 .env
+# handbook build output (the PDF that is committed sits in handbook/, not in out/)
+handbook/out/
+handbook/site_docs/
+!handbook/build/
+!handbook/code/ch25/out/

@@ -1,0 +1,87 @@
+== Lab 1: one endpoint, many providers ==
+payments may use: ['chat-cheap', 'chat-large', 'chat-slow', 'chat-small']
+hr-bot may use: ['chat-small']
+status 200 | provider fast-small | cost USD 0.00000825
+answer: [fast-small] Based on: What is a standing order?
+usage: {'prompt_tokens': 7, 'completion_tokens': 12, 'total_tokens': 19}
+wrong key -> 401 unauthorised
+log line: {"request_id": "r-001", "team": "payments", "model": "chat-small",
+    "provider": "fast-small", "status": 200, "latency_ms": 379.3,
+    "tokens_in": 7, "tokens_out": 12, "cost_usd": 8.25e-06}
+prompt text in the log: False
+
+== Lab 2: policy ==
+hr-bot asks for chat-large -> 403 model_not_allowed
+hr-bot sends 6 at once -> [200, 200, 200, 429, 429, 429] Retry-After 1
+one second later -> 200
+the provider saw: My card [CARD] was charged twice. NRIC [NRIC], call
+    [PHONE]. Order 1234 5678 9012 3456.
+hr-bot, big prompts -> [200, 200, 200, 'quota_exceeded', 'quota_exceeded',
+    'quota_exceeded', 'quota_exceeded', 'quota_exceeded']
+hr-bot used 3658 of 5000 tokens; the check adds the next prompt and
+    max_tokens
+payments with max_tokens=8000 on chat-large -> request 41: budget_exceeded
+payments spent USD 0.3607 of 0.50 (72.1%); the next call could cost 0.1441
+
+== Lab 3: routing and resilience ==
+100 calls to chat-small, served by: {'flaky-cheap': 49, 'fast-small': 51}
+calls with a retry or fallback: 61 | fell back to fast-small: 51
+  fast-small: ok 51
+  flaky-cheap: breaker_open 48, error 17, ok 49
+outage, breaker after each call: ['closed', 'closed', 'open', 'open',
+    'open', 'open']
+latency (ms): [558.6, 349.4, 220.4] then [115.3, 112.2, 138.7] <- open: no
+    time lost
+31 s later: half_open
+after one good trial call: closed
+chat-slow (2.5 s provider, 1 s timeout) -> 200 via fast-small in 1106 ms
+cache: payments miss then hit | search (other team) miss
+cost of the hit: 0.0
+
+== Lab 4: observability ==
+team       reqs  err  429 hits  tokens       USD  p50 ms  p95 ms
+hr-bot      100    0    0   12    1583   0.00027      89     481
+payments    100    0    0   12   12318   0.16990     408    1049
+search      100    0    0   12   12317   0.16990     424    1004
+SLO: availability 1.0000 (target 0.995), error budget left 100%, p95 1011 ms
+trace 4bf92f3577b3 ... continued from the caller's span 00f067aa0ba902b7
+  gateway.request    102.4 ms  chat-small
+  provider.call      102.4 ms  ok
+metrics:
+   gateway_cost_usd_total{team="search"} 0.169901
+   gateway_provider_attempts_total{outcome="error",provider="flaky-cheap"}
+    71
+   gateway_request_seconds_bucket{model="chat-small",le="0.25"} 155
+   gateway_requests_total{model="chat-large",status="200",team="payments"}
+    50
+
+== Lab 5: prompt registry, eval gate, canary ==
+refund-reply: canary_percent=0
+  v1 production  chat-small ok=0 errors=0
+  v2 draft       chat-small ok=0 errors=0
+  v3 draft       chat-cheap ok=0 errors=0
+canary v2 -> 409 eval score 0.20 too low
+canary v3 -> 200 {'canary': 3, 'percent': 30, 'eval': 1.0}
+requests by version: {'refund-reply@v1': 130, 'refund-reply@v3': 20}
+canary rolled back after request 94
+refund-reply: canary_percent=0
+  v1 production  chat-small ok=130 errors=0
+  v2 draft       chat-small ok=0 errors=0
+  v3 rolled_back chat-cheap ok=12 errors=8
+  v3: canary 30%, eval 1.00
+  v3: automatic rollback: error rate 40% over 5% after 20 requests
+
+== Lab 6: operate ==
+kinds: ConfigMap, Deployment, HorizontalPodAutoscaler, NetworkPolicy,
+    PodDisruptionBudget, Secret, Service, ServiceAccount
+  [ok] multi-stage build
+  [ok] runs as non-root
+  [ok] read-only root fs
+  [ok] probes set
+  [ok] cpu and memory limits
+  [ok] keys from a Secret
+  [ok] HPA 2..10 on CPU
+short outage of both small providers -> [502, 502, 502]
+SLO check on 300 requests: 3 gateway errors, availability 99.00%, error
+    budget left -100%
+99.5% over 30 days allows 216 bad minutes

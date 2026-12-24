@@ -1,0 +1,29 @@
+101 traces, 303 spans
+p50: 635 ms
+p95: 842 ms
+p99: 2315 ms
+mean: 670 ms
+
+Trace of request 2:
+rag.request  648 ms
+  retrieve  64 ms
+  chat fake-8b  584 ms
+
+Redacted attributes of request 2:
+  user_question = My email is [EMAIL], where is order 4471?
+  rag.sources = 3
+  gen_ai.operation.name = chat
+  gen_ai.provider.name = fake
+  gen_ai.request.model = fake-8b
+  gen_ai.input.messages = [not logged]
+  gen_ai.response.model = fake-8b-2026-12
+  gen_ai.usage.input_tokens = 916
+  gen_ai.usage.output_tokens = 68
+
+Trace of the failed request:
+rag.request  5046 ms  [ERROR]
+  retrieve  46 ms
+  chat fake-8b  5000 ms  [ERROR]
+
+Kept 16 of 101 traces at a 10% sample rate
+  always kept: 1 error, 2 slow

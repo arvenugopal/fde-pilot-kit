@@ -1,0 +1,72 @@
+# Invented designs for one question: a RAG assistant for 20,000 staff of
+# an invented Singapore bank, answers in under 3 seconds, data stays in
+# Singapore. "routing" says where the provider may process a request:
+#   in-region  only the region named
+#   geo        any region in a geography (for example APAC)
+#   global     any region worldwide
+designs:
+  aws_draft:
+    cloud: aws
+    components:
+      - {name: chat app on ECS, region: ap-southeast-1, routing: in-region}
+      - {name: Bedrock model, region: ap-southeast-1, routing: geo}
+      - {name: Bedrock Guardrails, region: ap-southeast-1, routing: geo}
+      - {name: OpenSearch Serverless, region: ap-southeast-1,
+         routing: in-region, stores_data: true,
+         backup_region: ap-southeast-1}
+      - {name: S3 documents, region: ap-southeast-1, routing: in-region,
+         stores_data: true, backup_region: ap-southeast-2}
+  aws:
+    cloud: aws
+    components:
+      - {name: chat app on ECS, region: ap-southeast-1, routing: in-region}
+      - {name: open model on SageMaker endpoint, region: ap-southeast-1,
+         routing: in-region}
+      - {name: app guardrail checks, region: ap-southeast-1,
+         routing: in-region}
+      - {name: OpenSearch Serverless, region: ap-southeast-1,
+         routing: in-region, stores_data: true,
+         backup_region: ap-southeast-1}
+      - {name: S3 documents, region: ap-southeast-1, routing: in-region,
+         stores_data: true, backup_region: ap-southeast-1}
+  gcp:
+    cloud: gcp
+    components:
+      - {name: chat app on Cloud Run, region: asia-southeast1,
+         routing: in-region}
+      - {name: Gemini regional endpoint, region: asia-southeast1,
+         routing: in-region}
+      - {name: Model Armor, region: asia-southeast1, routing: in-region}
+      - {name: Vector Search index, region: asia-southeast1,
+         routing: in-region, stores_data: true,
+         backup_region: asia-southeast1}
+  azure_draft:
+    cloud: azure
+    components:
+      - {name: chat app on Container Apps, region: southeastasia,
+         routing: in-region}
+      - {name: OpenAI GlobalStandard, region: southeastasia,
+         routing: global}
+      - {name: Azure AI Search, region: southeastasia, routing: in-region,
+         stores_data: true, backup_region: southeastasia}
+      - {name: Content Safety}
+  azure:
+    cloud: azure
+    components:
+      - {name: chat app on Container Apps, region: southeastasia,
+         routing: in-region}
+      - {name: Azure OpenAI Standard deployment, region: southeastasia,
+         routing: in-region}
+      - {name: Azure AI Search, region: southeastasia, routing: in-region,
+         stores_data: true, backup_region: southeastasia}
+      - {name: app guardrail checks, region: southeastasia,
+         routing: in-region}
+  oracle:
+    cloud: oracle
+    components:
+      - {name: chat app on OKE, region: ap-singapore-1, routing: in-region}
+      - {name: open model on GPU compute, region: ap-singapore-1,
+         routing: in-region}
+      - {name: Autonomous AI Database vectors, region: ap-singapore-1,
+         routing: in-region, stores_data: true,
+         backup_region: ap-singapore-2}

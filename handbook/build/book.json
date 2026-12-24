@@ -1,0 +1,120 @@
+{
+ "parts": [
+  {
+   "title": "The FDE job",
+   "intro": "Start here, set up your laptop, then learn what a forward deployed engineer does, the skills, the interviews and the customer side of the work.",
+   "chapters": [
+    "00",
+    "00b",
+    "01",
+    "02",
+    "03",
+    "04",
+    "15",
+    "16",
+    "17",
+    "18"
+   ]
+  },
+  {
+   "title": "LLM core",
+   "intro": "How language models work and how to build with them: prompts, RAG, agents, evaluation, model choice, fine-tuning, quantization, serving and red-teaming.",
+   "chapters": [
+    "05",
+    "06",
+    "07",
+    "08",
+    "09",
+    "10",
+    "10a",
+    "10b",
+    "10c",
+    "10d"
+   ]
+  },
+  {
+   "title": "LLMOps",
+   "intro": "Running AI every day: production practice, tracing, cost, latency, routing, guardrails and prompt versioning.",
+   "chapters": [
+    "14",
+    "14a",
+    "14b",
+    "14c"
+   ]
+  },
+  {
+   "title": "Four clouds: AWS, GCP, Azure and Oracle",
+   "intro": "Cloud basics, then one track per cloud with the same structure: identity, private networking, RAG, deploy, cost and governance, each with a Terraform lab.",
+   "chapters": [
+    "12",
+    "12a",
+    "12b",
+    "12c",
+    "12d"
+   ]
+  },
+  {
+   "title": "DevOps",
+   "intro": "Terraform, containers, Kubernetes on four managed services, GitOps and each cloud's native CI/CD.",
+   "chapters": [
+    "12e",
+    "12f",
+    "12g",
+    "12h"
+   ]
+  },
+  {
+   "title": "Enterprise, security and Singapore rules",
+   "intro": "Enterprise systems, security and law, and the Singapore and Malaysia rules a bank project must follow.",
+   "chapters": [
+    "11",
+    "13",
+    "13a"
+   ]
+  },
+  {
+   "title": "The interview rounds, with solutions",
+   "intro": "Real reported questions and practice questions, solved step by step, with system design on four clouds.",
+   "chapters": [
+    "19",
+    "19b",
+    "20",
+    "21",
+    "22",
+    "23",
+    "24",
+    "24a",
+    "25",
+    "26",
+    "27",
+    "28",
+    "29"
+   ]
+  },
+  {
+   "title": "Capstone",
+   "intro": "One end-to-end project for a Singapore bank, built and measured on the cloud you pick.",
+   "chapters": [
+    "30a"
+   ]
+  },
+  {
+   "title": "Production AI tracks",
+   "intro": "Four production-grade builds, six labs each: a RAG service, an agent with MCP, your own fine-tuned and served model, and an LLMOps platform.",
+   "chapters": [
+    "31a",
+    "31b",
+    "31c",
+    "31d"
+   ]
+  },
+  {
+   "title": "Appendices",
+   "intro": "Short sheets for the last days and a glossary.",
+   "chapters": [
+    "A",
+    "B"
+   ]
+  }
+ ]
+}

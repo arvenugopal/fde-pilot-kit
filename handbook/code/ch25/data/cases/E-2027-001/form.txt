@@ -1,0 +1,15 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Marta Oswin
+Address: Lindenweg 4, 90001 Auenbruck
+Phone: +49 911 555 0142
+Email: marta.oswin@example.org
+
+Event: Reading Picnic
+Place: River Park
+First day: 8 May 2027
+Last day: 8 May 2027
+Expected visitors: 180
+Amplified sound: no
+Open fire: no
+
+We bring blankets and 300 books. Everyone can take a book home.

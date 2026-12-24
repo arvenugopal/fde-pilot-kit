@@ -1,0 +1,3 @@
+20 requests at the same time, limit 10 for this user
+ two_calls: 20 allowed, counter says 1
+one_script: 10 allowed, counter says 10

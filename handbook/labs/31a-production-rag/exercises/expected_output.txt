@@ -1,0 +1,6 @@
+1 chunks   : [['one', 'two', 'three', 'four'], ['four', 'five', 'six', 'seven']]
+2 rrf      : ['c', 'b', 'a']
+3 citations: True False
+4 masked   : Siti, [PHONE], [EMAIL], [NRIC]
+5 recall@2 : 0.5
+6 bucket   : [True, True, False] after 1 s: True

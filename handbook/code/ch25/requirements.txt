@@ -1,0 +1,4 @@
+# Python 3.11 or newer
+pydantic>=2
+pytest
+# For real runs, one of: anthropic, openai, google-genai

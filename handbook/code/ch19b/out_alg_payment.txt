@@ -1,0 +1,6 @@
+invoice  running sum  sum - 300  seen before?
+    120          120       -180  no
+     80          200       -100  no
+    -30          170       -130  no
+    250          420        120  yes, at position 1
+run = (1, 4)

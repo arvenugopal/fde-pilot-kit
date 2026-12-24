@@ -1,0 +1,6 @@
+low  high  middle  minutes needed  next step
+  1    30      15               8  works, high = 15
+  1    15       8              13  too slow, low = 9
+  9    15      12               9  too slow, low = 13
+ 13    15      14               9  too slow, low = 15
+low = high = 15

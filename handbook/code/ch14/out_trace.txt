@@ -1,0 +1,6 @@
+invoke_agent triage                     11830 ms
+  retrieval                               310 ms
+  chat model-a                           2400 ms  in 6200, out 180, $0.0052
+  execute_tool find_customer             5000 ms  TimeoutError
+  execute_tool find_customer              620 ms
+  chat model-a                           3100 ms  in 7100, out 420, $0.0094

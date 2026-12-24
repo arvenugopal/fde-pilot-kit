@@ -1,0 +1,123 @@
+# Azure Pipelines for the policy assistant.
+# Service connections use workload identity federation, so no secret is
+# stored here. Registry, cluster and vault names are examples (invented).
+# The "policy-assistant-prod" environment holds the approval check.
+trigger:
+  branches:
+    include: [main]
+
+pool:
+  vmImage: ubuntu-latest
+
+variables:
+  appDir: handbook/labs/12f-containers
+  overlay: handbook/labs/12g-kubernetes/k8s/overlays/aks
+  registry: pilotregistry.azurecr.io
+  image: pilotregistry.azurecr.io/policy-assistant
+  tag: $(Build.SourceVersion)
+  trivy: aquasec/trivy:0.58.0
+
+stages:
+  # [region checks]
+  - stage: Test
+    jobs:
+      - job: checks
+        steps:
+          - task: UsePythonVersion@0
+            inputs:
+              versionSpec: "3.12"
+          - script: pip install -r handbook/requirements.txt ruff
+            displayName: Install tools
+          - script: ruff check $(appDir)/app
+            displayName: Lint
+          - script: LAB=solution python3 -m pytest $(appDir)
+            displayName: Unit tests
+          - script: >-
+              python3 handbook/labs/12h-gitops-cicd/eval_gate.py
+              --min-pass-rate 0.9
+            displayName: Eval gate
+  # [end checks]
+  # [region image]
+  - stage: Image
+    dependsOn: Test
+    jobs:
+      - job: image
+        steps:
+          - task: Docker@2
+            displayName: Build image
+            inputs:
+              command: build
+              containerRegistry: acr-pilot
+              repository: policy-assistant
+              Dockerfile: $(appDir)/Dockerfile
+              buildContext: $(appDir)
+              tags: $(tag)
+          - script: >-
+              docker run --rm -v /var/run/docker.sock:/var/run/docker.sock
+              $(trivy) image --severity HIGH,CRITICAL --ignore-unfixed
+              --exit-code 1 $(image):$(tag)
+            displayName: Scan image
+          - task: Docker@2
+            displayName: Push image
+            inputs:
+              command: push
+              containerRegistry: acr-pilot
+              repository: policy-assistant
+              tags: $(tag)
+          - script: >-
+              curl -sSfL -o cosign https://github.com/sigstore/cosign/releases/download/v2.4.1/cosign-linux-amd64
+              && sudo install -m 0755 cosign /usr/local/bin/cosign
+            displayName: Install cosign
+          - task: AzureCLI@2
+            displayName: Sign image
+            inputs:
+              azureSubscription: arm-pilot
+              scriptType: bash
+              scriptLocation: inlineScript
+              inlineScript: >-
+                REF=$(docker inspect --format '{{index .RepoDigests 0}}'
+                $(image):$(tag)) &&
+                cosign sign --yes
+                --key azurekms://pilot-kv.vault.azure.net/cosign $REF &&
+                echo "##vso[task.setvariable variable=ref;isOutput=true]$REF"
+            name: signed
+  # [end image]
+  # [region deploy]
+  - stage: Deploy
+    dependsOn: Image
+    variables:
+      ref: $[ stageDependencies.Image.image.outputs['signed.ref'] ]
+    jobs:
+      - deployment: aks
+        environment: policy-assistant-prod
+        strategy:
+          runOnce:
+            deploy:
+              steps:
+                - checkout: self
+                - task: AzureCLI@2
+                  displayName: Deploy to AKS
+                  inputs:
+                    azureSubscription: arm-pilot
+                    scriptType: bash
+                    scriptLocation: inlineScript
+                    inlineScript: >-
+                      az aks get-credentials -g rg-pilot -n aks-pilot &&
+                      python3 handbook/labs/12h-gitops-cicd/set_image.py
+                      $(overlay)/kustomization.yaml $(ref) &&
+                      kubectl apply -k $(overlay) &&
+                      kubectl -n policy-assistant rollout status
+                      deploy/policy-assistant --timeout=180s
+                - script: >-
+                    kubectl -n policy-assistant run smoke --rm -i
+                    --restart=Never --image=curlimages/curl:8.11.1 --
+                    curl -fsS http://policy-assistant/healthz
+                  displayName: Smoke test
+            on:
+              failure:
+                steps:
+                  - script: >-
+                      kubectl -n policy-assistant rollout undo
+                      deploy/policy-assistant
+                    displayName: Roll back
+  # [end deploy]

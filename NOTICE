@@ -5,3 +5,14 @@ This product includes the demo corpus in examples/hr-policy-assistant/data,
 which contains public sector information from GOV.UK licensed under the
 Open Government Licence v3.0:
 https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/
+
+The handbook/ folder is not under the Apache License 2.0:
+
+- handbook/chapters, handbook/build/art, handbook/build/mmd, the handbook PDF and deck:
+  Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International
+  (CC BY-NC-SA 4.0). Based on "The Forward Deployed Engineer Interview
+  Handbook" by Lilyan Aldimashki,
+  https://github.com/lilyanAhmetoglu/fde-interview-handbook . Changes are
+  listed in handbook/CHANGES.md.
+- handbook/code and handbook/build: MIT, Copyright (c) 2026 Lilyan Aldimashki.
+- handbook/labs: MIT, Copyright (c) 2026 Venugopal A.R.

@@ -1,0 +1,5 @@
+no gateway:   mail went to ['observer@outside.example']
+with gateway: pending, a person must approve
+              mail went to []
+other tool:   denied, tool is not on the list
+audit log:    4 lines, intact = True

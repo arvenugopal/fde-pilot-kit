@@ -1,0 +1,95 @@
+# Controls for an invented AI project at an invented Singapore bank.
+# Each control maps one rule to the evidence an auditor will ask for.
+# Not legal advice. Check every rule against the official text.
+# Fields:
+#   id        short id used in tickets and the evidence folder
+#   rule      the rule in plain words
+#   source    which law or guideline it comes from
+#   build     what the team builds or writes
+#   evidence  files that must exist in evidence/
+#   owner     who signs it off
+controls:
+  - id: C01
+    rule: Collect and use personal data only with consent or an exception
+    source: PDPA consent obligation; PDPC AI advisory guidelines
+    build: Purpose register that names the consent or exception per use
+    evidence: [evidence/purpose-register.md]
+    owner: DPO
+  - id: C02
+    rule: Use personal data only for the purposes you told people about
+    source: PDPA purpose limitation and notification obligations
+    build: AI notice text for staff and customers, reviewed by legal
+    evidence: [evidence/ai-notice.md]
+    owner: DPO
+  - id: C03
+    rule: Protect personal data with reasonable security arrangements
+    source: PDPA protection obligation; MAS TRM Guidelines
+    build: Threat model, encryption at rest and in transit, access review
+    evidence: [evidence/threat-model.md, evidence/access-review.md]
+    owner: CISO
+  - id: C04
+    rule: Do not keep personal data longer than the purpose needs
+    source: PDPA retention limitation obligation
+    build: Retention schedule and a daily job that deletes due logs
+    evidence: [evidence/retention-schedule.md, evidence/retention-job-run.txt]
+    owner: Data owner
+  - id: C05
+    rule: Data sent overseas keeps a comparable standard of protection
+    source: PDPA transfer limitation obligation; MAS outsourcing guidelines
+    build: Data flow map with regions; contract clauses for every vendor
+    evidence: [evidence/data-flow-map.md, evidence/vendor-clauses.md]
+    owner: Legal
+  - id: C06
+    rule: Assess a breach fast and notify PDPC within 3 days if notifiable
+    source: PDPA data breach notification obligation
+    build: Breach runbook with the 30-day assess and 3-day notify clocks
+    evidence: [evidence/breach-runbook.md]
+    owner: DPO
+  - id: C07
+    rule: Collect NRIC numbers only when needed; never use them as passwords
+    source: PDPC advisory guidelines on NRIC numbers
+    build: NRIC masking in prompts and logs; no NRIC as login or password
+    evidence: [evidence/nric-masking-test.txt]
+    owner: Engineering lead
+  - id: C08
+    rule: Keep an inventory of AI use with a risk materiality rating
+    source: MAS Guidelines on AI Risk Management
+    build: AI inventory entry and materiality rating for this assistant
+    evidence: [evidence/ai-inventory-entry.md]
+    owner: Head of AI risk
+  - id: C09
+    rule: Test before release and monitor after release, in proportion to risk
+    source: MAS Guidelines on AI Risk Management; MGF for Generative AI
+    build: Eval set, release gate, weekly drift and quality report
+    evidence: [evidence/eval-report.md, evidence/monitoring-plan.md]
+    owner: Model owner
+  - id: C10
+    rule: A person can review, override or stop the AI where it matters
+    source: MAS FEAT principles; MAS Guidelines on AI Risk Management
+    build: Escalation path, kill switch, human review of flagged answers
+    evidence: [evidence/human-oversight.md]
+    owner: Business owner
+  - id: C11
+    rule: Due diligence, audit rights and an exit plan for the cloud vendor
+    source: MAS Guidelines on Outsourcing (Banks); MAS TRM Guidelines
+    build: Vendor due diligence file, audit clause check, exit plan
+    evidence: [evidence/vendor-due-diligence.md, evidence/exit-plan.md]
+    owner: Vendor management
+  - id: C12
+    rule: Explain to users that they talk to an AI and how it answers
+    source: PDPC AI advisory guidelines; MGF for Generative AI
+    build: Banner in the app, model and system card, source citations
+    evidence: [evidence/system-card.md]
+    owner: Product owner
+  - id: C13
+    rule: Malaysian staff data needs a DPO and a 72-hour breach clock
+    source: Malaysia PDPA 2010 as amended in 2024, DPO and DBN guidelines
+    build: Named Malaysian DPO; breach runbook with the Malaysian clocks
+    evidence: [evidence/my-dpo-appointment.md]
+    owner: DPO Malaysia
+  - id: C14
+    rule: Fairness and accountability are documented for each AI decision
+    source: MAS FEAT principles and the Veritas methodology
+    build: Fairness check on outcomes by group, signed accountability sheet
+    evidence: [evidence/fairness-check.md]
+    owner: Model owner

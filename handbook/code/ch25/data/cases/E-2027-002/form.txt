@@ -1,0 +1,13 @@
+APPLICATION FOR AN EVENT PERMIT
+Applicant: Henrik Dahl
+Address: Am Wehr 12, 90002 Auenbruck
+Phone: 0911 555 0178
+Email: henrik.dahl@example.org
+
+Event: Summer Music Evening
+Place: River Park
+First day: 19 June 2027
+Last day: 19 June 2027
+Expected visitors: 900
+Amplified sound: yes, until 22:30
+Open fire: no

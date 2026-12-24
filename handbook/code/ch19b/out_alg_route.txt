@@ -1,0 +1,5 @@
+legs  Dresden   Berlin  Hamburg     Oslo
+   0        0        -        -        -
+   1        0       40        -      300
+   2        0       40       90      230
+   3        0       40       90      150

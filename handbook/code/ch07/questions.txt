@@ -1,0 +1,26 @@
+# question | document | evidence: exact words, && means all in one chunk
+How long can I return a bicycle? | returns_en | You can return a bicycle within 30 days of delivery
+What does return shipping for a bike cost? | returns_en | Return shipping for a bicycle costs 29 euros
+Can I send back a helmet with a broken seal? | returns_en | Helmets cannot be returned once the seal is broken
+When do I get my money back? | returns_en | We pay the money back within 14 days after the parcel reaches us
+How many days for the return of spare parts? | returns_en | You can return spare parts within 14 days if the packaging is closed
+Wie lange habe ich Garantie auf den Rahmen? | garantie_de | Auf den Rahmen geben wir 10 Jahre Garantie
+Wie lange gilt die Akkugarantie? | garantie_de | Garantie von 2 Jahren oder 500 Ladezyklen
+Wie lange ist die Garantie auf das Display? | garantie_de | Für Motor und Display gelten 3 Jahre
+Sind Bremsbeläge in der Garantie? | garantie_de | Für sie gibt es keine Garantie
+Wie viele Fotos brauche ich für einen Garantiefall? | garantie_de | lädt drei Fotos hoch
+Was kostet der Versand auf eine Insel? | versand_de | auf deutsche Inseln berechnen wir einen Zuschlag von 35 Euro
+Ab welchem Bestellwert ist der Versand kostenlos? | versand_de | Ab einem Bestellwert von 1.500 Euro ist der Versand kostenlos
+Bis wann muss ich einen Transportschaden melden? | versand_de | Versteckte Schäden melden Sie bitte innerhalb von 7 Tagen
+What does E-21 mean? | error_codes_en | E-21 | Motor temperature too high
+Display shows E-34, can I ride on? | error_codes_en | E-34 | Torque sensor fault | Do not ride with support
+How do I store the battery in winter? | battery_en | store the battery at 30 to 60 percent charge
+Can I take the e-bike battery on a plane? | battery_en | E-bike batteries are not allowed on passenger planes
+How do I send a battery? | battery_en | You may not send a battery with a normal parcel
+Was kostet der Servicevertrag Plus? | servicevertrag_de | Leistung | Basis | Plus && Preis pro Monat | 9 Euro | 17 Euro
+Wie kann ich den Servicevertrag kündigen? | servicevertrag_de | Die Kündigung ist im Kundenkonto oder per E-Mail möglich
+Wie teuer darf ein Hotel auf Dienstreise sein? | reisekosten_de | Ein Hotel darf bis zu 120 Euro pro Nacht kosten
+What discount does a dealer get for 60,000 euros per year? | dealer_en | Orders per year | Discount && up to 200,000 euros | 27 percent
+When does a dealer have to pay an invoice? | dealer_en | Dealers pay within 30 days after the invoice date
+How long is the warranty on the frame? | garantie_de | Auf den Rahmen geben wir 10 Jahre Garantie
+Kann ich einen Helm zurückgeben? | returns_en | Helmets cannot be returned once the seal is broken

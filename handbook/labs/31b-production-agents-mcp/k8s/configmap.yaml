@@ -1,0 +1,19 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: tanjong-agent-config
+  labels: {app: tanjong-agent}
+data:
+  AGENT_MAX_STEPS: "6"
+  AGENT_MAX_TOOL_CALLS: "8"
+  AGENT_MAX_TOKENS: "6000"
+  AGENT_MAX_SECONDS: "30"
+  AGENT_TOOL_TIMEOUT_S: "2"
+  AGENT_TOOL_RETRIES: "2"
+  AGENT_BREAKER_THRESHOLD: "3"
+  AGENT_BREAKER_RESET_S: "30"
+  AGENT_APPROVAL_TTL_S: "3600"
+  AGENT_RATE_PER_MIN: "30"
+  AGENT_MODEL: "fake"
+  AGENT_LOG_LEVEL: "INFO"
+  AGENT_AUDIT_PATH: "/var/log/agent/audit.jsonl"

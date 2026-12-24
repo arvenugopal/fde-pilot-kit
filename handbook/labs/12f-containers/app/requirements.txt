@@ -1,0 +1,4 @@
+# Pinned so every build gets the same versions. Update on purpose.
+fastapi==0.168.4
+pydantic==2.13.5
+uvicorn==0.54.0

@@ -1,0 +1,8 @@
+Index Scan using orders_status_created on big_orders  (cost=0.42..300.89
+      rows=137 width=8)
+      (actual time=0.005..0.022 rows=139 loops=1)
+  Index Cond: ((status = 'open'::text) AND (created_at >=
+        '2026-10-05'::date) AND (created_at < '2026-10-06'::date))
+  Buffers: shared hit=26
+Planning Time: 0.014 ms
+Execution Time: 0.029 ms

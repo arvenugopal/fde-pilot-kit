@@ -1,0 +1,441 @@
+{
+ "E-2027-001": {
+  "step": "approve",
+  "open_rules": [],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-05-08",
+   "last_day": "2027-05-08",
+   "visitors": 180,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Marta Oswin",
+   "Oswin",
+   "Lindenweg 4",
+   "+49 911 555 0142",
+   "marta.oswin@example.org"
+  ]
+ },
+ "E-2027-002": {
+  "step": "approve",
+  "open_rules": [],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-06-19",
+   "last_day": "2027-06-19",
+   "visitors": 900,
+   "sound": "yes",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-30",
+   "sound_end": "22:30",
+   "stewards": 9,
+   "first_aid_posts": 1
+  },
+  "contact": [
+   "Henrik Dahl",
+   "Dahl",
+   "Am Wehr 12",
+   "0911 555 0178",
+   "henrik.dahl@example.org",
+   "Tilo Brandner",
+   "0171 5550 199"
+  ]
+ },
+ "E-2027-003": {
+  "step": "ask",
+  "open_rules": [
+   "S2",
+   "S5"
+  ],
+  "facts": {
+   "place": "Market Square",
+   "first_day": "2027-04-24",
+   "last_day": "2027-04-24",
+   "visitors": 450,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 2000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Ines Falk",
+   "Falk",
+   "Torgasse 9",
+   "0911 555 0115",
+   "ines.falk@example.org"
+  ]
+ },
+ "E-2027-004": {
+  "step": "weigh",
+  "open_rules": [
+   "S2",
+   "S3",
+   "S5",
+   "S6"
+  ],
+  "facts": {
+   "place": "Market Square",
+   "first_day": "2027-05-29",
+   "last_day": "2027-05-29",
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-05-28",
+   "insurance_until": "2027-05-30",
+   "stewards": 9,
+   "first_aid_posts": 1
+  },
+  "contact": [
+   "Jonas Reuter",
+   "Reuter",
+   "Muehlweg 21",
+   "0911 555 0163",
+   "j.reuter@example.org"
+  ],
+  "unclear": [
+   "visitors"
+  ]
+ },
+ "E-2027-005": {
+  "step": "weigh",
+  "open_rules": [
+   "S2",
+   "S4"
+  ],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-06-24",
+   "last_day": "2027-06-24",
+   "visitors": 700,
+   "sound": "yes",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-30",
+   "sound_end": "23:30",
+   "stewards": 7,
+   "first_aid_posts": 1
+  },
+  "contact": [
+   "Viktor Sand",
+   "Hafenstrasse 3",
+   "0911 555 0127",
+   "viktor.sand@example.org"
+  ]
+ },
+ "E-2027-006": {
+  "step": "weigh",
+  "open_rules": [
+   "S1"
+  ],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-05-09",
+   "last_day": "2027-05-09",
+   "visitors": 190,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 5000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Paula Winter",
+   "Winter",
+   "Schulplatz 1",
+   "0911 555 0190",
+   "paula.winter@example.org"
+  ]
+ },
+ "E-2027-007": {
+  "step": "ask",
+  "open_rules": [
+   "S9"
+  ],
+  "facts": {
+   "place": "Market Square",
+   "first_day": "2027-05-16",
+   "last_day": "2027-05-16",
+   "visitors": 200,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 3000000,
+   "insurance_from": "2027-05-01",
+   "insurance_until": "2027-05-31"
+  },
+  "contact": [
+   "Sam Becker",
+   "Becker",
+   "Ringstrasse 44",
+   "0911 555 0136",
+   "sam.becker@example.org"
+  ]
+ },
+ "E-2027-008": {
+  "step": "ask",
+  "open_rules": [
+   "S5"
+  ],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-06-26",
+   "last_day": "2027-06-26",
+   "visitors": 640,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31",
+   "stewards": 4
+  },
+  "contact": [
+   "Nadia Kern",
+   "Kern",
+   "Brunnenweg 17",
+   "0911 555 0151",
+   "nadia.kern@example.org"
+  ]
+ },
+ "E-2027-009": {
+  "step": "ask",
+  "open_rules": [
+   "S6"
+  ],
+  "facts": {
+   "place": "Market Square",
+   "first_day": "2027-06-11",
+   "last_day": "2027-06-13",
+   "visitors": 1200,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-11",
+   "insurance_until": "2027-06-12",
+   "stewards": 12,
+   "first_aid_posts": 1
+  },
+  "contact": [
+   "Oskar Lindt",
+   "Lindt",
+   "Parkallee 8",
+   "0911 555 0108",
+   "oskar.lindt@example.org"
+  ]
+ },
+ "E-2027-010": {
+  "step": "approve",
+  "open_rules": [],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-05-22",
+   "last_day": "2027-05-22",
+   "visitors": 150,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Greta Moos",
+   "Moos",
+   "Gartenweg 30",
+   "0911 555 0184",
+   "greta.moos@example.org"
+  ]
+ },
+ "E-2027-011": {
+  "step": "weigh",
+  "open_rules": [
+   "S7"
+  ],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-06-20",
+   "last_day": "2027-06-20",
+   "visitors": 150,
+   "sound": "no",
+   "fire": "yes",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-30"
+  },
+  "contact": [
+   "Emil Hartung",
+   "Hartung",
+   "Feldweg 2",
+   "0911 555 0173",
+   "emil.hartung@example.org"
+  ]
+ },
+ "E-2027-012": {
+  "step": "approve",
+  "open_rules": [],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-06-05",
+   "last_day": "2027-06-06",
+   "visitors": 120,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-30"
+  },
+  "contact": [
+   "Zoë Šimůnková",
+   "Šimůnková",
+   "Brückenstraße 5",
+   "+49 911 555 0119",
+   "zoe.simunkova@example.org"
+  ]
+ },
+ "E-2027-013": {
+  "step": "weigh",
+  "open_rules": [],
+  "facts": {
+   "place": "Market Square",
+   "first_day": "2027-06-05",
+   "last_day": "2027-06-05",
+   "visitors": 160,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Lars Adler",
+   "Adler",
+   "Bergstrasse 11",
+   "0911 555 0147",
+   "lars.adler@example.org"
+  ]
+ },
+ "E-2027-014": {
+  "step": "ask",
+  "open_rules": [
+   "S2",
+   "S6"
+  ],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-06-12",
+   "last_day": "2027-06-12",
+   "visitors": 90,
+   "sound": "no",
+   "fire": "no"
+  },
+  "contact": [
+   "Ruth Engel",
+   "Engel",
+   "Kirchgasse 6",
+   "0911 555 0166",
+   "ruth.engel@example.org"
+  ]
+ },
+ "E-2027-015": {
+  "step": "approve",
+  "open_rules": [],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-05-08",
+   "last_day": "2027-05-08",
+   "visitors": 140,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Henrik Park",
+   "Mr Park",
+   "Wiesenweg 15",
+   "(0911) 555-0127",
+   "henrik.park@example.org"
+  ]
+ },
+ "E-2027-016": {
+  "step": "ask",
+  "open_rules": [
+   "S2",
+   "S3",
+   "S5"
+  ],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-05-29",
+   "last_day": "2027-05-29",
+   "visitors": 450,
+   "sound": "no",
+   "fire": "no",
+   "insurance_cover": 2000000,
+   "insurance_from": "2027-01-01",
+   "insurance_until": "2027-12-31"
+  },
+  "contact": [
+   "Carla Stein",
+   "Mauergasse 2",
+   "0911 555 0131",
+   "carla.stein@example.org"
+  ]
+ },
+ "E-2027-017": {
+  "step": "weigh",
+  "open_rules": [
+   "S4"
+  ],
+  "facts": {
+   "place": "River Park",
+   "first_day": "2027-06-05",
+   "last_day": "2027-06-05",
+   "visitors": 190,
+   "sound": "yes",
+   "sound_end": "06:30",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-30"
+  },
+  "contact": [
+   "Mika Thalberg",
+   "Uferstrasse 19",
+   "0911 555 0194",
+   "mika.thalberg@example.org"
+  ]
+ },
+ "E-2027-018": {
+  "step": "ask",
+  "open_rules": [
+   "S2",
+   "S6"
+  ],
+  "facts": {
+   "place": "Castle Yard",
+   "first_day": "2027-06-19",
+   "last_day": "2027-06-19",
+   "visitors": 80,
+   "sound": "yes",
+   "sound_end": "21:30",
+   "fire": "no",
+   "insurance_cover": 1000000,
+   "insurance_from": "2027-06-01",
+   "insurance_until": "2027-06-10"
+  },
+  "contact": [
+   "Olga Brehm",
+   "Kastanienweg 7",
+   "0911 555 0112",
+   "olga.brehm@example.org"
+  ]
+ }
+}

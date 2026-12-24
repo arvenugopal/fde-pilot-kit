@@ -1,0 +1,36 @@
+1. Capacity for 20,000 staff (invented numbers)
+   active_users           4,000
+   requests_per_hour      16,000
+   requests_per_second    4.44
+   tokens_per_minute_in   800,000
+   tokens_per_minute_out  80,000
+   tokens_per_minute      880,000
+2. Services per cloud
+   aws
+     model         Amazon Bedrock (check In-Region column for the model)
+     vector_store  Amazon OpenSearch Serverless or Aurora PostgreSQL pgvector
+     guardrails    Amazon Bedrock Guardrails
+   gcp
+     model         Gemini on Vertex AI, regional endpoint (not global)
+     vector_store  Vertex AI Vector Search or AlloyDB with pgvector
+     guardrails    Model Armor
+   azure
+     model         Azure OpenAI in Foundry, Standard (regional) deployment
+     vector_store  Azure AI Search
+     guardrails    Azure AI Content Safety and Prompt Shields
+   oracle
+     model         Self-hosted open model on OCI GPU compute in-region
+     vector_store  Oracle AI Vector Search in Autonomous AI Database
+     guardrails    Own checks in the app (OCI guardrails not offered there)
+3. Residency check (allowed: Singapore regions only)
+   aws_draft: 3 finding(s)
+     - Bedrock Guardrails: geo routing may leave the allowed regions
+     - Bedrock model: geo routing may leave the allowed regions
+     - S3 documents: backup in ap-southeast-2 not allowed
+   aws: 0 finding(s)
+   gcp: 0 finding(s)
+   azure_draft: 2 finding(s)
+     - Content Safety: no region given
+     - OpenAI GlobalStandard: global routing may leave the allowed regions
+   azure: 0 finding(s)
+   oracle: 0 finding(s)

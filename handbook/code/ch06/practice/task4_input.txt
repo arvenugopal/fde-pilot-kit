@@ -1,0 +1,14 @@
+<policy>
+You can return a bicycle within 30 days of delivery. It must be
+unused. Return shipping for a bicycle costs 29 euros. Helmets
+cannot be returned once the seal is broken. We pay the money back
+within 14 days after the parcel reaches us.
+</policy>
+<claims>
+1. You have 30 days after delivery to send back an unused bicycle.
+2. Sending back a bicycle is free.
+3. In the EU you can cancel an online purchase within 14 days.
+4. You get your money within 14 days after you send the parcel.
+5. You can return a helmet.
+6. A bicycle return costs you 29 euros for shipping.
+</claims>

@@ -1,0 +1,6 @@
+GPU at 3.77 per hour: own cost 8,004 dollars per month
+  mid-size model (2/10)     0.8M requests, read    914, write   122 tokens/s
+  small model (0.10/0.50)  16.0M requests, read 18,274, write 2,437 tokens/s
+GPU at 7.89 per hour: own cost 14,019 dollars per month
+  mid-size model (2/10)     1.4M requests, read  1,600, write   213 tokens/s
+  small model (0.10/0.50)  28.0M requests, read 32,008, write 4,268 tokens/s

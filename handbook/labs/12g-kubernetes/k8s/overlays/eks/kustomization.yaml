@@ -1,0 +1,28 @@
+# EKS overlay. Account id, region and role are examples (invented).
+#
+# EKS Pod Identity (recommended): no annotation on the service account.
+# You link the role to namespace + service account with an association:
+#   aws eks create-pod-identity-association --cluster-name pilot \
+#     --namespace policy-assistant --service-account policy-assistant \
+#     --role-arn arn:aws:iam::111122223333:role/policy-assistant
+#
+# Older clusters use IRSA instead: uncomment the patch below.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: policy-assistant
+    newName: 111122223333.dkr.ecr.ap-southeast-1.amazonaws.com/policy-assistant
+    newTag: "0.1.0"
+# patches:
+#   - target:
+#       kind: ServiceAccount
+#       name: policy-assistant
+#     patch: |-
+#       apiVersion: v1
+#       kind: ServiceAccount
+#       metadata:
+#         name: policy-assistant
+#         annotations:
+#           eks.amazonaws.com/role-arn: arn:aws:iam::111122223333:role/policy-assistant

@@ -1,0 +1,20 @@
+# GKE overlay. Project and region are examples (invented).
+#
+# Workload Identity Federation for GKE: no annotation is needed. Grant
+# the IAM role to the Kubernetes service account as a principal:
+#   gcloud projects add-iam-policy-binding projects/pilot-project \
+#     --role=roles/storage.objectViewer \
+#     --member=principal://iam.googleapis.com/projects/123456789012/\
+#   locations/global/workloadIdentityPools/pilot-project.svc.id.goog/\
+#   subject/ns/policy-assistant/sa/policy-assistant
+#
+# If a Google API does not accept the federated token, link to an IAM
+# service account with the annotation iam.gke.io/gcp-service-account.
+apiVersion: kustomize.config.k8s.io/v1beta1
+kind: Kustomization
+resources:
+  - ../../base
+images:
+  - name: policy-assistant
+    newName: asia-southeast1-docker.pkg.dev/pilot-project/apps/policy-assistant
+    newTag: "0.1.0"

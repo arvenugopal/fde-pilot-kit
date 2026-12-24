@@ -1,0 +1,11 @@
+Mail me: anna.b@shop.example -> Mail me: [EMAIL_1]
+Call 0351 4567890 or +49 351 4567890 -> Call [PHONE_1] or [PHONE_2]
+IBAN DE89 3704 0044 0532 0130 00 -> IBAN [IBAN_1]
+Card 4111 1111 1111 1111 -> Card [CARD_1]
+Anna Berger, Lindenweg 4, Dresden -> (no change)
+Write to anna at shop dot example -> (no change)
+IBAN AT61 1904 3002 3457 3201 -> (no change)
+Typo: DE89 3704 0044 0532 0130 01 -> Typo: DE89 3704 [PHONE_1] 0130 01
+Born 12.03.1991, staff number 48213 -> (no change)
+Our only pilot with diabetes -> (no change)
+Order 0123 456789 is late -> Order [PHONE_1] is late

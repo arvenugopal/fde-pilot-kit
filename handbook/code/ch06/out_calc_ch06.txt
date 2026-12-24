@@ -1,0 +1,12 @@
+2,000 pages: 800,000 words, about 1.44M tokens
+parts of 3000 words with overlap 200: 286
+tokens per part: 5,405
+map input tokens: 1.59M
+  map input cost, small model at $0.10: $0.16
+  map input cost, $2 model: $3.18
+overlap repeats 7.1% of the text
+budget table: 25,200 input tokens
+  1 model calls: 25,200 input tokens, $0.050 at $2 per million
+  20 model calls: 504,000 input tokens, $1.008 at $2 per million
+invoice: True True skonto price 1330.63 lines 1141.0
+minutes per task: 13.75

@@ -1,0 +1,37 @@
+# Prompt registry seed (invented bank "Lion Bank", lab only).
+# A release is prompt text + model together. Both have a version.
+prompts:
+  refund-reply:
+    eval:
+      min_score: 0.8
+      cases:
+        - user: "When will my refund arrive?"
+          must_include: ["5 working days"]
+        - user: "I lost my card, what does a new one cost?"
+          must_include: ["free"]
+        - user: "Can you waive a fee of SGD 80?"
+          must_include: ["manager"]
+        - user: "How long for my money back?"
+          must_include: ["5 working days"]
+        - user: "Is replacing a card free?"
+          must_include: ["free"]
+    versions:
+      - version: 1
+        model: chat-small
+        stage: production
+        template: >-
+          You answer for Lion Bank (invented) in {tone} words.
+          Policy: refunds take 5 working days. A replacement card is
+          free. Fees above SGD 50 need a manager.
+      - version: 2
+        model: chat-small
+        stage: draft
+        template: >-
+          You answer for Lion Bank in {tone} words. Be very short.
+      - version: 3
+        model: chat-cheap
+        stage: draft
+        template: >-
+          You answer for Lion Bank (invented) in {tone} words.
+          Policy: refunds take 5 working days. A replacement card is
+          free. Fees above SGD 50 need a manager.

@@ -1,0 +1,6 @@
+shipment  status
+--------  ----------
+S-1       in transit
+S-2       packed
+S-2       in transit
+S-3       in transit

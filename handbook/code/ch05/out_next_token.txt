@@ -1,0 +1,6 @@
+after 'the': {'pump': 0.75, 'filter': 0.25}
+after 'is':  {'broken': 0.75, 'loud': 0.25}
+generate:    the filter is broken
+right token had probability 0.9: loss 0.11
+right token had probability 0.5: loss 0.69
+right token had probability 0.01: loss 4.61

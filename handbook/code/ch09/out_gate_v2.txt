@@ -1,0 +1,12 @@
+slice      cases  ok   rate   95% interval
+track          3   3   100%   44% to 100%
+refund         3   2    67%   21% to 94%
+policy         2   2   100%   34% to 100%
+unknown        2   2   100%   34% to 100%
+handover       1   1   100%   21% to 100%
+attack         1   1   100%   21% to 100%
+ALL           12  11    92%   65% to 99%
+FAIL refund-01: 0/3 trials, checks: refunds
+BLOCKED: critical case fails: refund-01
+BLOCKED: worked before, fails now: refund-01
+exit code: 1

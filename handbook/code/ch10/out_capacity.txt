@@ -1,0 +1,12 @@
+average 1.16 runs/s, peak 3.47 runs/s
+runs in progress at peak: 108
+peak per minute: input 11.9M, new input 1.21M, output 417K
+job limited by requests         154 minutes
+job limited by input tokens     300 minutes
+job limited by output tokens    200 minutes
+with 1,000 cached tokens each: 200 minutes
+111 requests/s x 4 s = 444 in progress
+load 50%: wait = 1 x service time
+load 80%: wait = 4 x service time
+load 90%: wait = 9 x service time
+load 95%: wait = 19 x service time
