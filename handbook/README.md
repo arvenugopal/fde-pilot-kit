@@ -7,7 +7,7 @@
 > Her 32 chapters are kept and marked. **Enhanced and polished for the community by Venugopal A.R.**
 > Lilyan Aldimashki does not endorse this edition.
 
-📘 **[Download the book (PDF)](FDE-Handbook-Enhanced-Edition.pdf)** · 🖥️ **[Overview deck](deck/fde-handbook-overview.pptx)** · 🌐 Course website: build it with the steps below
+📘 **[Download the book (PDF)](FDE-Handbook-Enhanced-Edition.pdf)** · 🖥️ **[Overview deck](deck/fde-handbook-overview.pptx)** · 🌐 **[Read it online](https://arvenugopal.github.io/fde-pilot-kit/)**
 
 ## Description
 
@@ -192,7 +192,8 @@ python3 handbook/build/site.py && mkdocs build -f handbook/mkdocs.yml   # websit
 python3 handbook/build/deck.py                        # deck in handbook/deck/
 ```
 
-The CI builds the website on every push and keeps it as an artifact. The workflow
+The website is live at https://arvenugopal.github.io/fde-pilot-kit/ . The CI builds it on every push and keeps it as an
+artifact. The workflow
 `.github/workflows/handbook-pages.yml` publishes it to GitHub Pages when you run it by hand, once Pages is turned
 on in the repository settings (Settings, Pages, Source: GitHub Actions).
 

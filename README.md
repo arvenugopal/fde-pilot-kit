@@ -1,5 +1,7 @@
 # fde-pilot-kit
 
+🌐 **[Read the FDE handbook online](https://arvenugopal.github.io/fde-pilot-kit/)**: 56 chapters and 24 free hands-on labs, on any phone or laptop.
+
 ## Description
 
 A toolkit for forward deployed engineering on AI projects. It takes a customer's use case and their own documents
@@ -30,7 +32,8 @@ The [`handbook/`](handbook/) folder holds a full course and interview guide for 
 chapters in nine parts, 24 hands-on labs with 500 automatic checks, four cloud tracks (AWS, GCP, Azure, Oracle),
 DevOps, Singapore and Malaysia rules, a capstone and four production AI tracks. Every lab runs on a laptop for
 free. Read the [PDF](handbook/FDE-Handbook-Enhanced-Edition.pdf) or start at
-[handbook/README.md](handbook/README.md).
+[handbook/README.md](handbook/README.md), or read it online at
+[arvenugopal.github.io/fde-pilot-kit](https://arvenugopal.github.io/fde-pilot-kit/).
 
 It builds on [The Forward Deployed Engineer Interview Handbook](https://github.com/lilyanAhmetoglu/fde-interview-handbook)
 (843 pages) by Lilyan Aldimashki, and was enhanced and polished for the community by Venugopal A.R. The handbook
